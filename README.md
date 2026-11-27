@@ -9,6 +9,7 @@
 - **⌨️ On-screen Coptic keyboard** — type Coptic with no special keyboard installed, including the jinkim.
 - **📚 Text Library** — common liturgical texts, community-maintained in [`texts/library.json`](texts/library.json) (PRs welcome — it's a flat JSON array).
 - **🗣️ Pronunciation guide** — letter-by-letter Greco-Bohairic reference with context-sensitive variants.
+- **✍️ Names** *(coming once a church reader has checked the name list)* — any name written in Coptic letters: saints' and Bible names in the church's spelling, each from a cited source, every other name spelled by sound. On the web, a share card for Stories.
 - **🏠 Installable PWA** — add to home screen for an app-like experience.
 
 - **✨ Optional AI enhancement** — one tap sends the text to Gemini (via Firebase AI Logic) for a second opinion, shown alongside the rule-based result. Entirely opt-in; the app never calls it on its own, and it always falls back silently if the AI is unavailable.
@@ -36,4 +37,7 @@ If you use the transliteration rules in research, please cite:
 
 ## License
 
-MIT — see the sibling repos.
+MIT — see the sibling repos — except:
+
+- `public/fonts/` — Cinzel, Cormorant Garamond and Noto Sans Coptic, subset to WOFF2, under the SIL Open Font License 1.1 (each licence beside its font).
+- `public/share/cross.svg` — the cross artwork of Nayrouz Studio, all rights reserved.

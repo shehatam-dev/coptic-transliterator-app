@@ -50,3 +50,6 @@ serviceAccountKey.json
 
 # Firebase deploy cache
 .firebase/
+
+# Church-reader review sheet (scripts/names-review.py)
+review/

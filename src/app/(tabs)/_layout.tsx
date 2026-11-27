@@ -3,7 +3,12 @@ import { Tabs } from 'expo-router';
 import { ColorValue, StyleSheet } from 'react-native';
 
 import { Icon, type IconName } from '@/components/Icon';
+import { listReviewed } from '@/lib/names';
 import { colors, theme } from '@/lib/theme';
+
+// The Names tab stays out of the published app until the church reader has
+// checked the name list (dev builds always show it). Its route still exists.
+const SHOW_NAMES = __DEV__ || listReviewed();
 
 const icon = (name: IconName) =>
   function TabIcon({ focused, color }: { focused: boolean; color: ColorValue }) {
@@ -34,6 +39,7 @@ export default function TabsLayout() {
         tabBarInactiveTintColor: colors.textDim,
       }}>
       <Tabs.Screen name="index" options={{ title: 'Transliterate', tabBarIcon: icon('type') }} />
+      <Tabs.Screen name="names" options={{ title: 'Names', tabBarIcon: icon('user'), href: SHOW_NAMES ? undefined : null }} />
       <Tabs.Screen name="library" options={{ title: 'Library', tabBarIcon: icon('book-open') }} />
       <Tabs.Screen name="guide" options={{ title: 'Guide', tabBarIcon: icon('volume-2') }} />
     </Tabs>

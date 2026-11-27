@@ -4,6 +4,13 @@
 import { ScrollViewStyleReset } from 'expo-router/html';
 import { type PropsWithChildren } from 'react';
 
+import { listReviewed } from '@/lib/names';
+
+// Search snippets and link previews mention names only once the Names tab is in the published app.
+const DESCRIPTION = listReviewed()
+  ? 'Transliterate Coptic text to Latin script — follow along with Coptic Orthodox services — and see your name in Coptic letters. Works offline.'
+  : 'Transliterate Coptic text to Latin script — follow along with Coptic Orthodox services. Works offline.';
+
 export default function Root({ children }: PropsWithChildren) {
   return (
     <html lang="en">
@@ -20,7 +27,7 @@ export default function Root({ children }: PropsWithChildren) {
         <meta name="theme-color" content="#0b1024" />
         <meta
           name="description"
-          content="Transliterate Coptic text to Latin script — follow along with Coptic Orthodox services. Works offline."
+          content={DESCRIPTION}
         />
         {/* Served from public/ (copied into dist by expo export). The
             apple-touch-icon is what gives the iOS home-screen shortcut a real

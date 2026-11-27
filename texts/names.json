@@ -1,0 +1,1294 @@
+[
+ {
+  "name": "Abraham",
+  "also": [
+   "Abraam",
+   "Abram",
+   "Avraam",
+   "Ibrahim"
+  ],
+  "coptic": "Ⲁⲃⲣⲁⲁⲙ",
+  "for": "Abraham, father of the faithful",
+  "source": "Bohairic New Testament (Horner), Matthew 1:2",
+  "checked": false
+ },
+ {
+  "name": "Isaac",
+  "also": [
+   "Isaak",
+   "Isak",
+   "Ishak",
+   "Issac"
+  ],
+  "coptic": "Ⲓⲥⲁⲁⲕ",
+  "for": "Isaac, son of Abraham",
+  "source": "Bohairic New Testament (Horner), Matthew 1:2",
+  "checked": false
+ },
+ {
+  "name": "Jacob",
+  "also": [
+   "Yacoub",
+   "Yakoub",
+   "Yaqoub"
+  ],
+  "coptic": "Ⲓⲁⲕⲱⲃ",
+  "for": "Jacob (Israel)",
+  "source": "Bohairic New Testament (Horner), Matthew 1:2",
+  "checked": false
+ },
+ {
+  "name": "James",
+  "also": [
+   "Iakovos",
+   "Yacobos",
+   "Yakobos"
+  ],
+  "coptic": "Ⲓⲁⲕⲱⲃⲟⲥ",
+  "for": "St. James the Apostle",
+  "source": "Bohairic New Testament (Horner), Matthew 4:21",
+  "checked": false
+ },
+ {
+  "name": "Peter",
+  "also": [
+   "Bedros",
+   "Botros",
+   "Boutros",
+   "Petros"
+  ],
+  "coptic": "Ⲡⲉⲧⲣⲟⲥ",
+  "for": "St. Peter the Apostle",
+  "source": "Bohairic New Testament (Horner), Matthew 4:18",
+  "checked": false
+ },
+ {
+  "name": "Andrew",
+  "also": [
+   "Andraos",
+   "Andrawes",
+   "Andreas"
+  ],
+  "coptic": "Ⲁⲛⲇⲣⲉⲁⲥ",
+  "for": "St. Andrew the Apostle",
+  "source": "Bohairic New Testament (Horner), Matthew 4:18",
+  "checked": false
+ },
+ {
+  "name": "John",
+  "also": [
+   "Ioannis",
+   "Johannes",
+   "Yoannis",
+   "Yohanna",
+   "Youhanna"
+  ],
+  "coptic": "Ⲓⲱⲁⲛⲛⲏⲥ",
+  "for": "St. John (the Baptist and the Evangelist)",
+  "source": "Bohairic New Testament (Horner), Matthew 3:4",
+  "checked": false
+ },
+ {
+  "name": "Philip",
+  "also": [
+   "Felobos",
+   "Fileb",
+   "Filip",
+   "Philipos",
+   "Philippos",
+   "Phillip"
+  ],
+  "coptic": "Ⲫⲓⲗⲓⲡⲡⲟⲥ",
+  "for": "St. Philip the Apostle",
+  "source": "Bohairic New Testament (Horner), Matthew 10:3",
+  "checked": false
+ },
+ {
+  "name": "Bartholomew",
+  "also": [
+   "Bartholomeos",
+   "Bartolomeos"
+  ],
+  "coptic": "Ⲃⲁⲣⲑⲟⲗⲟⲙⲉⲟⲥ",
+  "for": "St. Bartholomew the Apostle",
+  "source": "Bohairic New Testament (Horner), Matthew 10:3",
+  "checked": false
+ },
+ {
+  "name": "Thomas",
+  "also": [
+   "Toma",
+   "Tomas",
+   "Touma"
+  ],
+  "coptic": "Ⲑⲱⲙⲁⲥ",
+  "for": "St. Thomas the Apostle",
+  "source": "Bohairic New Testament (Horner), Matthew 10:3",
+  "checked": false
+ },
+ {
+  "name": "Matthew",
+  "also": [
+   "Mathew",
+   "Matta",
+   "Matthaeus",
+   "Matthaios",
+   "Mattheos"
+  ],
+  "coptic": "Ⲙⲁⲧⲑⲉⲟⲥ",
+  "for": "St. Matthew the Evangelist",
+  "source": "Bohairic New Testament (Horner), Matthew 9:9",
+  "checked": false
+ },
+ {
+  "name": "Simon",
+  "also": [
+   "Samaan",
+   "Sem'an",
+   "Seman",
+   "Simaan"
+  ],
+  "coptic": "Ⲥⲓⲙⲱⲛ",
+  "for": "St. Simon the Apostle",
+  "source": "Bohairic New Testament (Horner), Matthew 4:18",
+  "checked": false
+ },
+ {
+  "name": "Mark",
+  "also": [
+   "Marc",
+   "Marcos",
+   "Marcus",
+   "Markos",
+   "Morcos",
+   "Morkos"
+  ],
+  "coptic": "Ⲙⲁⲣⲕⲟⲥ",
+  "for": "St. Mark the Evangelist",
+  "source": "Bohairic New Testament (Horner), Acts 12:12",
+  "checked": false
+ },
+ {
+  "name": "Luke",
+  "also": [
+   "Louka",
+   "Loukas",
+   "Lucas",
+   "Luka"
+  ],
+  "coptic": "Ⲗⲟⲩⲕⲁⲥ",
+  "for": "St. Luke the Evangelist",
+  "source": "Bohairic New Testament (Horner), 2 Timothy 4:11",
+  "checked": false
+ },
+ {
+  "name": "Paul",
+  "also": [
+   "Bolous",
+   "Boulos",
+   "Paulos",
+   "Pavlos"
+  ],
+  "coptic": "Ⲡⲁⲩⲗⲟⲥ",
+  "for": "St. Paul the Apostle",
+  "source": "Bohairic New Testament (Horner), Acts 13:7",
+  "checked": false
+ },
+ {
+  "name": "Stephen",
+  "also": [
+   "Estefanos",
+   "Istafanous",
+   "Stefan",
+   "Stefanos",
+   "Steffan",
+   "Stephanos",
+   "Steven"
+  ],
+  "coptic": "Ⲥⲧⲉⲫⲁⲛⲟⲥ",
+  "for": "St. Stephen the Archdeacon",
+  "source": "Bohairic New Testament (Horner), Acts 6:8",
+  "checked": false
+ },
+ {
+  "name": "Timothy",
+  "also": [
+   "Timotheos",
+   "Timotheus"
+  ],
+  "coptic": "Ⲧⲓⲙⲟⲑⲉⲟⲥ",
+  "for": "St. Timothy",
+  "source": "Bohairic New Testament (Horner), Acts 16:1",
+  "checked": false
+ },
+ {
+  "name": "Titus",
+  "also": [
+   "Titos"
+  ],
+  "coptic": "Ⲧⲓⲧⲟⲥ",
+  "for": "St. Titus",
+  "source": "Bohairic New Testament (Horner), Acts 18:7",
+  "checked": false
+ },
+ {
+  "name": "Barnabas",
+  "also": [
+   "Barnaba"
+  ],
+  "coptic": "Ⲃⲁⲣⲛⲁⲃⲁⲥ",
+  "for": "St. Barnabas",
+  "source": "Bohairic New Testament (Horner), Acts 9:27",
+  "checked": false
+ },
+ {
+  "name": "Silas",
+  "also": [],
+  "coptic": "Ⲥⲓⲗⲁⲥ",
+  "for": "St. Silas",
+  "source": "Bohairic New Testament (Horner), Acts 15:22",
+  "checked": false
+ },
+ {
+  "name": "Joseph",
+  "also": [
+   "Iosif",
+   "Josef",
+   "Yosef",
+   "Yossef",
+   "Yousef",
+   "Youssef",
+   "Youssif",
+   "Yusuf"
+  ],
+  "coptic": "Ⲓⲱⲥⲏⲫ",
+  "for": "St. Joseph",
+  "source": "Bohairic New Testament (Horner), Matthew 1:16",
+  "checked": false
+ },
+ {
+  "name": "David",
+  "also": [
+   "Daoud",
+   "Dawood",
+   "Dawoud"
+  ],
+  "coptic": "Ⲇⲁⲩⲓⲇ",
+  "for": "David the Prophet and King",
+  "source": "Bohairic New Testament (Horner), Matthew 1:6",
+  "checked": false
+ },
+ {
+  "name": "Daniel",
+  "also": [
+   "Danial",
+   "Danyal"
+  ],
+  "coptic": "Ⲇⲁⲛⲓⲏⲗ",
+  "for": "Daniel the Prophet",
+  "source": "Bohairic New Testament (Horner), Matthew 24:15",
+  "checked": false
+ },
+ {
+  "name": "Samuel",
+  "also": [
+   "Samuil",
+   "Samwel",
+   "Samwil",
+   "Shamuel"
+  ],
+  "coptic": "Ⲥⲁⲙⲟⲩⲏⲗ",
+  "for": "Samuel the Prophet",
+  "source": "Bohairic New Testament (Horner), Acts 3:24",
+  "checked": false
+ },
+ {
+  "name": "Moses",
+  "also": [
+   "Mosa",
+   "Mousa",
+   "Moussa"
+  ],
+  "coptic": "Ⲙⲱⲩⲥⲏⲥ",
+  "for": "Moses the Prophet",
+  "source": "Bohairic New Testament (Horner), Matthew 8:4",
+  "checked": false
+ },
+ {
+  "name": "Elijah",
+  "also": [
+   "Elia",
+   "Elias",
+   "Eliya",
+   "Elya",
+   "Elyas",
+   "Ilias"
+  ],
+  "coptic": "Ⲏⲗⲓⲁⲥ",
+  "for": "Elijah the Prophet",
+  "source": "Bohairic New Testament (Horner), Matthew 11:14",
+  "checked": false
+ },
+ {
+  "name": "Elisha",
+  "also": [
+   "Alyasa",
+   "Elisaeus",
+   "Elisaios"
+  ],
+  "coptic": "Ⲉⲗⲓⲥⲉⲟⲥ",
+  "for": "Elisha the Prophet",
+  "source": "Bohairic New Testament (Horner), Luke 4:27",
+  "checked": false
+ },
+ {
+  "name": "Jonah",
+  "also": [
+   "Jonas",
+   "Yonan",
+   "Younan",
+   "Yunus"
+  ],
+  "coptic": "Ⲓⲱⲛⲁ",
+  "for": "Jonah the Prophet",
+  "source": "Bohairic New Testament (Horner), Luke 11:30",
+  "checked": false
+ },
+ {
+  "name": "Noah",
+  "also": [
+   "Noh",
+   "Nouh"
+  ],
+  "coptic": "Ⲛⲱⲉ",
+  "for": "Noah",
+  "source": "Bohairic New Testament (Horner), Matthew 24:38",
+  "checked": false
+ },
+ {
+  "name": "Adam",
+  "also": [],
+  "coptic": "Ⲁⲇⲁⲙ",
+  "for": "Adam",
+  "source": "Bohairic New Testament (Horner), Luke 3:38",
+  "checked": false
+ },
+ {
+  "name": "Abel",
+  "also": [],
+  "coptic": "Ⲁⲃⲉⲗ",
+  "for": "Abel the Righteous",
+  "source": "Bohairic New Testament (Horner), Hebrews 11:4",
+  "checked": false
+ },
+ {
+  "name": "Solomon",
+  "also": [
+   "Solaiman",
+   "Soliman",
+   "Sulaiman",
+   "Suleiman"
+  ],
+  "coptic": "Ⲥⲟⲗⲟⲙⲱⲛ",
+  "for": "Solomon the Wise",
+  "source": "Bohairic New Testament (Horner), Matthew 1:6",
+  "checked": false
+ },
+ {
+  "name": "Gabriel",
+  "also": [
+   "Gabrial",
+   "Gebrail",
+   "Ghabrial",
+   "Ghobrial",
+   "Gobrial"
+  ],
+  "coptic": "Ⲅⲁⲃⲣⲓⲏⲗ",
+  "for": "Archangel Gabriel",
+  "source": "Bohairic New Testament (Horner), Luke 1:19",
+  "checked": false
+ },
+ {
+  "name": "Michael",
+  "also": [
+   "Mekhail",
+   "Michail",
+   "Michel",
+   "Mikael",
+   "Mikail",
+   "Mikhael",
+   "Mikhail"
+  ],
+  "coptic": "Ⲙⲓⲭⲁⲏⲗ",
+  "for": "Archangel Michael",
+  "source": "Bohairic New Testament (Horner), Jude 1:9",
+  "checked": false
+ },
+ {
+  "name": "Zachary",
+  "also": [
+   "Zachariah",
+   "Zacharias",
+   "Zakaria",
+   "Zakariya",
+   "Zakary",
+   "Zechariah"
+  ],
+  "coptic": "Ⲍⲁⲭⲁⲣⲓⲁⲥ",
+  "for": "St. Zacharias, father of John the Baptist",
+  "source": "Bohairic New Testament (Horner), Luke 1:5",
+  "checked": false
+ },
+ {
+  "name": "Nathaniel",
+  "also": [
+   "Nathanael",
+   "Nathanail"
+  ],
+  "coptic": "Ⲛⲁⲑⲁⲛⲁⲏⲗ",
+  "for": "St. Nathanael",
+  "source": "Bohairic New Testament (Horner), John 1:46",
+  "checked": false
+ },
+ {
+  "name": "Matthias",
+  "also": [
+   "Mathias",
+   "Matthia",
+   "Mattias"
+  ],
+  "coptic": "Ⲙⲁⲑⲓⲁⲥ",
+  "for": "St. Matthias the Apostle",
+  "source": "Bohairic New Testament (Horner), Acts 1:23",
+  "checked": false
+ },
+ {
+  "name": "Lazarus",
+  "also": [
+   "Laazar",
+   "Lazar",
+   "Lazaros"
+  ],
+  "coptic": "Ⲗⲁⲍⲁⲣⲟⲥ",
+  "for": "St. Lazarus",
+  "source": "Bohairic New Testament (Horner), Luke 16:20",
+  "checked": false
+ },
+ {
+  "name": "Nicodemus",
+  "also": [
+   "Nicodemos",
+   "Nikodimos"
+  ],
+  "coptic": "Ⲛⲓⲕⲟⲇⲏⲙⲟⲥ",
+  "for": "St. Nicodemus",
+  "source": "Bohairic New Testament (Horner), John 3:1",
+  "checked": false
+ },
+ {
+  "name": "Apollo",
+  "also": [
+   "Abollo",
+   "Apollos"
+  ],
+  "coptic": "Ⲁⲡⲟⲗⲗⲱ",
+  "for": "Apollos",
+  "source": "Bohairic New Testament (Horner), 1 Corinthians 1:12",
+  "checked": false
+ },
+ {
+  "name": "Benjamin",
+  "also": [
+   "Beniamin",
+   "Benyamin",
+   "Binyamin"
+  ],
+  "coptic": "Ⲃⲉⲛⲓⲁⲙⲓⲛ",
+  "for": "Benjamin, son of Jacob",
+  "source": "Bohairic New Testament (Horner), Acts 13:21",
+  "checked": false
+ },
+ {
+  "name": "Isaiah",
+  "also": [
+   "Ashaia",
+   "Esaias",
+   "Isaias",
+   "Ishaia"
+  ],
+  "coptic": "Ⲏⲥⲁⲓⲁⲥ",
+  "for": "Isaiah the Prophet",
+  "source": "Bohairic New Testament (Horner), Matthew 3:3",
+  "checked": false
+ },
+ {
+  "name": "Jeremiah",
+  "also": [
+   "Armia",
+   "Ermia",
+   "Jeremias",
+   "Jeremy"
+  ],
+  "coptic": "Ⲓⲉⲣⲉⲙⲓⲁⲥ",
+  "for": "Jeremiah the Prophet",
+  "source": "Bohairic New Testament (Horner), Matthew 16:14",
+  "checked": false
+ },
+ {
+  "name": "Aaron",
+  "also": [
+   "Aron",
+   "Haroun",
+   "Harun"
+  ],
+  "coptic": "Ⲁⲁⲣⲱⲛ",
+  "for": "Aaron the Priest",
+  "source": "Bohairic New Testament (Horner), Acts 7:40",
+  "checked": false
+ },
+ {
+  "name": "Joel",
+  "also": [
+   "Yoel",
+   "Youel"
+  ],
+  "coptic": "Ⲓⲱⲏⲗ",
+  "for": "Joel the Prophet",
+  "source": "Bohairic New Testament (Horner), Acts 2:16",
+  "checked": false
+ },
+ {
+  "name": "Seth",
+  "also": [],
+  "coptic": "Ⲥⲏⲑ",
+  "for": "Seth, son of Adam",
+  "source": "Bohairic New Testament (Horner), Luke 3:38",
+  "checked": false
+ },
+ {
+  "name": "Enoch",
+  "also": [
+   "Akhnokh",
+   "Akhnoukh",
+   "Enoc"
+  ],
+  "coptic": "Ⲉⲛⲱⲭ",
+  "for": "Enoch",
+  "source": "Bohairic New Testament (Horner), Luke 3:37",
+  "checked": false
+ },
+ {
+  "name": "Gideon",
+  "also": [
+   "Gedeon"
+  ],
+  "coptic": "Ⲅⲉⲇⲉⲱⲛ",
+  "for": "Gideon",
+  "source": "Bohairic New Testament (Horner), Hebrews 11:32",
+  "checked": false
+ },
+ {
+  "name": "Philemon",
+  "also": [
+   "Filemon",
+   "Phileman"
+  ],
+  "coptic": "Ⲫⲩⲗⲓⲙⲱⲛ",
+  "for": "St. Philemon",
+  "source": "Bohairic New Testament (Horner), Philemon 1:1",
+  "checked": false
+ },
+ {
+  "name": "Cornelius",
+  "also": [
+   "Cornelios",
+   "Kornilios"
+  ],
+  "coptic": "Ⲕⲟⲣⲛⲏⲗⲓⲟⲥ",
+  "for": "St. Cornelius the Centurion",
+  "source": "Bohairic New Testament (Horner), Acts 10:1",
+  "checked": false
+ },
+ {
+  "name": "Jesse",
+  "also": [],
+  "coptic": "Ⲓⲉⲥⲥⲉ",
+  "for": "Jesse, father of David",
+  "source": "Bohairic New Testament (Horner), Matthew 1:5",
+  "checked": false
+ },
+ {
+  "name": "Emmanuel",
+  "also": [
+   "Amanuel",
+   "Emanuel",
+   "Imanuel",
+   "Immanuel"
+  ],
+  "coptic": "Ⲉⲙⲙⲁⲛⲟⲩⲏⲗ",
+  "for": "Emmanuel, God with us",
+  "source": "Bohairic New Testament (Horner), Matthew 1:23",
+  "checked": false
+ },
+ {
+  "name": "Mary",
+  "also": [
+   "Maria",
+   "Marie",
+   "Mariya"
+  ],
+  "coptic": "Ⲙⲁⲣⲓⲁ",
+  "for": "St. Mary, the Mother of God",
+  "source": "Bohairic New Testament (Horner), Matthew 1:18",
+  "checked": false
+ },
+ {
+  "name": "Mariam",
+  "also": [
+   "Mariem",
+   "Marriam",
+   "Maryam",
+   "Meriam",
+   "Miriam",
+   "Myriam"
+  ],
+  "coptic": "Ⲙⲁⲣⲓⲁⲙ",
+  "for": "St. Mary, the Mother of God",
+  "source": "Bohairic New Testament (Horner), Matthew 13:55",
+  "checked": false
+ },
+ {
+  "name": "Martha",
+  "also": [
+   "Marta",
+   "Marthe"
+  ],
+  "coptic": "Ⲙⲁⲣⲑⲁ",
+  "for": "St. Martha",
+  "source": "Bohairic New Testament (Horner), Luke 10:38",
+  "checked": false
+ },
+ {
+  "name": "Elizabeth",
+  "also": [
+   "Alisabat",
+   "Elisabat",
+   "Elisabet",
+   "Elisabeth",
+   "Elisabith",
+   "Elizabet",
+   "Elizabith"
+  ],
+  "coptic": "Ⲉⲗⲓⲥⲁⲃⲉⲧ",
+  "for": "St. Elizabeth, mother of John the Baptist",
+  "source": "Bohairic New Testament (Horner), Luke 1:5",
+  "checked": false
+ },
+ {
+  "name": "Sarah",
+  "also": [
+   "Sara",
+   "Sarra"
+  ],
+  "coptic": "Ⲥⲁⲣⲣⲁ",
+  "for": "Sarah, wife of Abraham",
+  "source": "Bohairic New Testament (Horner), Hebrews 11:11",
+  "checked": false
+ },
+ {
+  "name": "Rebecca",
+  "also": [
+   "Rebeca",
+   "Rebeka",
+   "Rebekah",
+   "Rebekka",
+   "Refka",
+   "Rifka",
+   "Rifqa"
+  ],
+  "coptic": "Ⲣⲉⲃⲉⲕⲕⲁ",
+  "for": "Rebecca, wife of Isaac",
+  "source": "Bohairic New Testament (Horner), Romans 9:10",
+  "checked": false
+ },
+ {
+  "name": "Rachel",
+  "also": [
+   "Rachael",
+   "Rahel",
+   "Rahil",
+   "Raquel"
+  ],
+  "coptic": "Ⲣⲁⲭⲏⲗ",
+  "for": "Rachel, wife of Jacob",
+  "source": "Bohairic New Testament (Horner), Matthew 2:18",
+  "checked": false
+ },
+ {
+  "name": "Anna",
+  "also": [
+   "Ana",
+   "Anne",
+   "Hannah"
+  ],
+  "coptic": "Ⲁⲛⲛⲁ",
+  "for": "St. Anna the Prophetess",
+  "source": "Bohairic New Testament (Horner), Luke 2:36",
+  "checked": false
+ },
+ {
+  "name": "Eve",
+  "also": [
+   "Eva",
+   "Hawa",
+   "Hawwa"
+  ],
+  "coptic": "Ⲉⲩⲁ",
+  "for": "Eve",
+  "source": "Bohairic New Testament (Horner), 1 Timothy 2:13",
+  "checked": false
+ },
+ {
+  "name": "Salome",
+  "also": [
+   "Salomi",
+   "Salomé"
+  ],
+  "coptic": "Ⲥⲁⲗⲱⲙⲏ",
+  "for": "St. Salome",
+  "source": "Bohairic New Testament (Horner), Mark 15:40",
+  "checked": false
+ },
+ {
+  "name": "Susanna",
+  "also": [
+   "Sawsan",
+   "Sousanna",
+   "Susan",
+   "Susana",
+   "Susanne",
+   "Suzanna",
+   "Suzanne"
+  ],
+  "coptic": "Ⲥⲟⲩⲥⲁⲛⲛⲁ",
+  "for": "St. Susanna",
+  "source": "Bohairic New Testament (Horner), Luke 8:3",
+  "checked": false
+ },
+ {
+  "name": "Joanna",
+  "also": [
+   "Joana",
+   "Johanna",
+   "Yoanna"
+  ],
+  "coptic": "Ⲓⲱⲁⲛⲛⲁ",
+  "for": "St. Joanna",
+  "source": "Bohairic New Testament (Horner), Luke 8:3",
+  "checked": false
+ },
+ {
+  "name": "Tabitha",
+  "also": [
+   "Tabita"
+  ],
+  "coptic": "Ⲧⲁⲃⲓⲑⲁ",
+  "for": "St. Tabitha",
+  "source": "Bohairic New Testament (Horner), Acts 9:36",
+  "checked": false
+ },
+ {
+  "name": "Lydia",
+  "also": [
+   "Lidia",
+   "Lidya"
+  ],
+  "coptic": "Ⲗⲩⲇⲓⲁ",
+  "for": "St. Lydia",
+  "source": "Bohairic New Testament (Horner), Acts 16:14",
+  "checked": false
+ },
+ {
+  "name": "Priscilla",
+  "also": [
+   "Prisca",
+   "Priscila"
+  ],
+  "coptic": "Ⲡⲣⲓⲥⲕⲩⲗⲗⲁ",
+  "for": "St. Priscilla",
+  "source": "Bohairic New Testament (Horner), Acts 18:2",
+  "checked": false
+ },
+ {
+  "name": "Phoebe",
+  "also": [
+   "Fibi",
+   "Phebe",
+   "Phoebi"
+  ],
+  "coptic": "Ⲫⲟⲓⲃⲏ",
+  "for": "St. Phoebe the Deaconess",
+  "source": "Bohairic New Testament (Horner), Romans 16:1",
+  "checked": false
+ },
+ {
+  "name": "Damaris",
+  "also": [],
+  "coptic": "Ⲇⲁⲙⲁⲣⲓⲥ",
+  "for": "St. Damaris",
+  "source": "Bohairic New Testament (Horner), Acts 17:34",
+  "checked": false
+ },
+ {
+  "name": "Rhoda",
+  "also": [
+   "Roda"
+  ],
+  "coptic": "Ⲣⲱⲇⲏ",
+  "for": "Rhoda",
+  "source": "Bohairic New Testament (Horner), Acts 12:13",
+  "checked": false
+ },
+ {
+  "name": "Eunice",
+  "also": [
+   "Eunike"
+  ],
+  "coptic": "Ⲉⲩⲛⲓⲕⲏ",
+  "for": "St. Eunice",
+  "source": "Bohairic New Testament (Horner), 2 Timothy 1:5",
+  "checked": false
+ },
+ {
+  "name": "Magdalene",
+  "also": [
+   "Magdalen",
+   "Magdalena"
+  ],
+  "coptic": "Ⲙⲁⲅⲇⲁⲗⲓⲛⲏ",
+  "for": "St. Mary Magdalene",
+  "source": "Bohairic New Testament (Horner), Matthew 27:56",
+  "checked": false
+ },
+ {
+  "name": "Tamar",
+  "also": [
+   "Tamara"
+  ],
+  "coptic": "Ⲑⲁⲙⲁⲣ",
+  "for": "Tamar",
+  "source": "Bohairic New Testament (Horner), Matthew 1:3",
+  "checked": false
+ },
+ {
+  "name": "Rahab",
+  "also": [],
+  "coptic": "Ⲣⲏⲭⲁⲃ",
+  "for": "Rahab",
+  "source": "Bohairic New Testament (Horner), Matthew 1:5",
+  "checked": false
+ },
+ {
+  "name": "Hagar",
+  "also": [
+   "Hajar"
+  ],
+  "coptic": "Ⲁⲅⲁⲣ",
+  "for": "Hagar",
+  "source": "Bohairic New Testament (Horner), Galatians 4:24",
+  "checked": false
+ },
+ {
+  "name": "Nicholas",
+  "also": [
+   "Nicolaos",
+   "Nicolas",
+   "Nikolaos",
+   "Nikolas"
+  ],
+  "coptic": "Ⲛⲓⲕⲟⲗⲁⲟⲥ",
+  "for": "St. Nicholas",
+  "source": "Bohairic New Testament (Horner), Acts 6:5",
+  "checked": false
+ },
+ {
+  "name": "Chloe",
+  "also": [
+   "Chloé",
+   "Khloe"
+  ],
+  "coptic": "Ⲭⲗⲟⲏ",
+  "for": "Chloe",
+  "source": "Bohairic New Testament (Horner), 1 Corinthians 1:11 (as ⲛⲁⲭⲗⲟⲏⲥ, “those of Chloe”; the bare name is derived)",
+  "checked": false
+ },
+ {
+  "name": "Mina",
+  "also": [
+   "Meena",
+   "Mena",
+   "Menas",
+   "Minas"
+  ],
+  "coptic": "Ⲙⲏⲛⲁ",
+  "for": "St. Mina the Wonderworker",
+  "source": "Wikipedia, Menas of Egypt",
+  "checked": false
+ },
+ {
+  "name": "Kirollos",
+  "also": [
+   "Cyril",
+   "Cyrillos",
+   "Kerollos",
+   "Kerolos",
+   "Kirillos",
+   "Kirilos",
+   "Kirolos",
+   "Kyrillos",
+   "Kyrilos",
+   "Kyrollos"
+  ],
+  "coptic": "Ⲕⲩⲣⲓⲗⲗⲟⲥ",
+  "for": "St. Cyril (Kirollos)",
+  "source": "Wikipedia, Cyril of Alexandria; Pope Cyril VI of Alexandria",
+  "checked": false
+ },
+ {
+  "name": "Shenouda",
+  "also": [
+   "Shenoda",
+   "Shenoute",
+   "Shenouti"
+  ],
+  "coptic": "Ϣⲉⲛⲟⲩϯ",
+  "for": "St. Shenouda the Archimandrite",
+  "source": "Wikipedia, Shenoute; Pope Shenouda III of Alexandria",
+  "checked": false
+ },
+ {
+  "name": "Bishoy",
+  "also": [
+   "Beshoi",
+   "Beshoy",
+   "Bishoi",
+   "Pishoi",
+   "Pishoy"
+  ],
+  "coptic": "Ⲡⲓϣⲱⲓ",
+  "for": "St. Bishoy",
+  "source": "Wikipedia, Pishoy",
+  "checked": false
+ },
+ {
+  "name": "Marina",
+  "also": [
+   "Mareena"
+  ],
+  "coptic": "Ⲙⲁⲣⲓⲛⲁ",
+  "for": "St. Marina the Monk",
+  "source": "Wikipedia, Saint Mary the Monk",
+  "checked": false
+ },
+ {
+  "name": "Anthony",
+  "also": [
+   "Anthonios",
+   "Antonio",
+   "Antonios",
+   "Antonius",
+   "Antony",
+   "Antoun"
+  ],
+  "coptic": "Ⲁⲛⲧⲱⲛⲓ",
+  "for": "St. Anthony the Great",
+  "source": "Wikipedia, Anthony the Great",
+  "checked": false
+ },
+ {
+  "name": "Athanasius",
+  "also": [
+   "Athanasios",
+   "Athanasious",
+   "Atnasios"
+  ],
+  "coptic": "Ⲁⲑⲁⲛⲁⲥⲓⲟⲥ",
+  "for": "St. Athanasius the Apostolic",
+  "source": "Wikipedia, Athanasius of Alexandria (genitive Ⲁⲑⲁⲛⲁⲥⲓⲟⲩ; nominative derived)",
+  "checked": false
+ },
+ {
+  "name": "George",
+  "also": [
+   "Georges",
+   "Georgios",
+   "Gerges",
+   "Gerguis",
+   "Girgis",
+   "Guirguis",
+   "Jirjis"
+  ],
+  "coptic": "Ⲅⲉⲱⲣⲅⲓⲟⲥ",
+  "for": "St. George the Great Martyr",
+  "source": "Wikipedia, Saint George",
+  "checked": false
+ },
+ {
+  "name": "Philopateer",
+  "also": [
+   "Filopateer",
+   "Filopater",
+   "Philopater",
+   "Philopatir"
+  ],
+  "coptic": "Ⲫⲓⲗⲟⲡⲁⲧⲏⲣ",
+  "for": "St. Philopateer Mercurius",
+  "source": "Wikipedia, Saint Mercurius",
+  "checked": false
+ },
+ {
+  "name": "Mercurius",
+  "also": [
+   "Markorios",
+   "Mercurios",
+   "Merkorios"
+  ],
+  "coptic": "Ⲙⲉⲣⲕⲟⲩⲣⲓⲟⲥ",
+  "for": "St. Philopateer Mercurius",
+  "source": "Wikipedia, Saint Mercurius",
+  "checked": false
+ },
+ {
+  "name": "Macarius",
+  "also": [
+   "Macari",
+   "Macarios",
+   "Makari",
+   "Makarios",
+   "Makary"
+  ],
+  "coptic": "Ⲙⲁⲕⲁⲣⲓ",
+  "for": "St. Macarius the Great",
+  "source": "Wikipedia, Macarius of Egypt",
+  "checked": false
+ },
+ {
+  "name": "Pachom",
+  "also": [
+   "Bakhom",
+   "Bakhoum",
+   "Pachomios",
+   "Pachomius",
+   "Pakhom"
+  ],
+  "coptic": "Ⲡⲁϧⲱⲙ",
+  "for": "St. Pachomius",
+  "source": "Wikipedia, Pachomius the Great",
+  "checked": false
+ },
+ {
+  "name": "Theodore",
+  "also": [
+   "Tadros",
+   "Tawadros",
+   "Teodoros",
+   "Theodoros",
+   "Todros"
+  ],
+  "coptic": "Ⲑⲉⲟⲇⲱⲣⲟⲥ",
+  "for": "St. Theodore",
+  "source": "Wikipedia, Theodore Stratelates",
+  "checked": false
+ },
+ {
+  "name": "Abanoub",
+  "also": [
+   "Abanob",
+   "Abanoob",
+   "Abanub",
+   "Apanoub"
+  ],
+  "coptic": "Ⲁⲡⲁ Ⲁⲛⲟⲩⲃ",
+  "for": "St. Abanoub",
+  "source": "Wikipedia, Abanoub (Ⲁⲡⲁ Ⲁⲛⲟⲩⲃ)",
+  "checked": false
+ },
+ {
+  "name": "Raphael",
+  "also": [
+   "Rafaeel",
+   "Rafael",
+   "Rafail",
+   "Raphail"
+  ],
+  "coptic": "Ⲣⲁⲫⲁⲏⲗ",
+  "for": "Archangel Raphael",
+  "source": "Wikipedia, Raphael (archangel)",
+  "checked": false
+ },
+ {
+  "name": "Demiana",
+  "also": [
+   "Damiana",
+   "Demyana",
+   "Dimiana"
+  ],
+  "coptic": null,
+  "for": "St. Demiana",
+  "source": "Wikipedia gives Ⲧⲩⲙⲓⲁⲛⲏ (Demiana); unconfirmed",
+  "checked": false
+ },
+ {
+  "name": "Verena",
+  "also": [
+   "Ferena",
+   "Virena"
+  ],
+  "coptic": null,
+  "for": "St. Verena",
+  "source": "none found",
+  "checked": false
+ },
+ {
+  "name": "Youstina",
+  "also": [
+   "Iustina",
+   "Justina",
+   "Justine",
+   "Yustina"
+  ],
+  "coptic": null,
+  "for": "St. Justina",
+  "source": "none found",
+  "checked": false
+ },
+ {
+  "name": "Victor",
+  "also": [
+   "Biktor",
+   "Boctor",
+   "Boktor",
+   "Victoros"
+  ],
+  "coptic": null,
+  "for": "St. Victor",
+  "source": "none found",
+  "checked": false
+ },
+ {
+  "name": "Karas",
+  "also": [
+   "Kyros"
+  ],
+  "coptic": null,
+  "for": "St. Karas the Anchorite",
+  "source": "Wikipedia gives Ⲁⲡⲁ Ⲕⲩⲣⲟⲥ (Saint Karas); unconfirmed",
+  "checked": false
+ },
+ {
+  "name": "Irene",
+  "also": [
+   "Eirene",
+   "Erini",
+   "Irini",
+   "Iriny"
+  ],
+  "coptic": null,
+  "for": "St. Irene",
+  "source": "none found",
+  "checked": false
+ },
+ {
+  "name": "Catherine",
+  "also": [
+   "Catrin",
+   "Katherine",
+   "Kathrine",
+   "Kathryn",
+   "Katreen",
+   "Katrin"
+  ],
+  "coptic": null,
+  "for": "St. Catherine of Alexandria",
+  "source": "Wikipedia gives Ⲕⲁⲧⲧⲣⲓⲛ; unconfirmed",
+  "checked": false
+ },
+ {
+  "name": "Barbara",
+  "also": [
+   "Barbra"
+  ],
+  "coptic": null,
+  "for": "St. Barbara",
+  "source": "none found",
+  "checked": false
+ },
+ {
+  "name": "Christina",
+  "also": [
+   "Christine",
+   "Cristina",
+   "Kristina"
+  ],
+  "coptic": null,
+  "for": "St. Christina",
+  "source": "none found",
+  "checked": false
+ },
+ {
+  "name": "Sophia",
+  "also": [
+   "Sofia",
+   "Sofya",
+   "Sophie"
+  ],
+  "coptic": null,
+  "for": "St. Sophia",
+  "source": "none found",
+  "checked": false
+ },
+ {
+  "name": "Theodora",
+  "also": [
+   "Teodora"
+  ],
+  "coptic": null,
+  "for": "St. Theodora",
+  "source": "none found",
+  "checked": false
+ },
+ {
+  "name": "Dolagi",
+  "also": [
+   "Dolaghi",
+   "Dulagi"
+  ],
+  "coptic": null,
+  "for": "St. Dolagi",
+  "source": "none found",
+  "checked": false
+ },
+ {
+  "name": "Rewis",
+  "also": [
+   "Reweis",
+   "Rowais",
+   "Ruweis"
+  ],
+  "coptic": null,
+  "for": "St. Rewis (Teji)",
+  "source": "none found",
+  "checked": false
+ },
+ {
+  "name": "Barsoum",
+  "also": [
+   "Barsom",
+   "Barsum"
+  ],
+  "coptic": null,
+  "for": "St. Barsoum the Naked",
+  "source": "none found",
+  "checked": false
+ }
+]

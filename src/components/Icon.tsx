@@ -56,6 +56,8 @@ const PATHS = {
   ],
   'chevron-down': ['M6 9l6 6 6-6'],
   'chevron-right': ['M9 18l6-6-6-6'],
+  user: ['M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2', 'M12 3a4 4 0 1 0 0 8a4 4 0 1 0 0-8'],
+  share: ['M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8', 'M16 6l-4-4-4 4', 'M12 2v13'],
 } as const;
 
 export type IconName = keyof typeof PATHS;
