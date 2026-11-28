@@ -9,7 +9,7 @@
 - **⌨️ On-screen Coptic keyboard** — type Coptic with no special keyboard installed, including the jinkim.
 - **📚 Text Library** — common liturgical texts, community-maintained in [`texts/library.json`](texts/library.json) (PRs welcome — it's a flat JSON array).
 - **🗣️ Pronunciation guide** — letter-by-letter Greco-Bohairic reference with context-sensitive variants.
-- **✍️ Names** *(coming once a church reader has checked the name list)* — any name written in Coptic letters: saints' and Bible names in the church's spelling, each from a cited source, every other name spelled by sound. On the web, a share card for Stories.
+- **✍️ Names** — any name written in Coptic letters: saints' and Bible names as the church's own books spell them (the Midnight Psalmody's Commemoration of the Saints and the Coptic New Testament, each with its source; see [texts/names-review.md](texts/names-review.md)); a few saints' names no church text spells follow their Greek spelling and say so; every other name is spelled by sound. On the web, a share card for Stories.
 - **🏠 Installable PWA** — add to home screen for an app-like experience.
 
 - **✨ Optional AI enhancement** — one tap sends the text to Gemini (via Firebase AI Logic) for a second opinion, shown alongside the rule-based result. Entirely opt-in; the app never calls it on its own, and it always falls back silently if the AI is unavailable.

@@ -2,16 +2,18 @@
 //
 // Two ways a name gets its Coptic spelling:
 //   1. The church's spelling, from texts/names.json: saints' and Bible names,
-//      each with its source. An entry counts only once the church reader has
-//      checked it (`checked: true`); until then it is treated as absent, so the
-//      app can never present an unchecked spelling as the church's.
+//      each with its source. An entry counts only once it has been checked
+//      against the church's texts (`checked: true`; texts/names-review.md says
+//      how); until then it is treated as absent, so the app can never present an
+//      unchecked spelling as the church's.
 //   2. Spelled by sound, letter by letter (`soundSpell`), for every other name.
 //      Each rule picks the letter the engine reads back as that sound, so a
 //      sound spelling read through translit.ts gives many names back (the tests
 //      pin which, and CLAUDE.md lists where it can't).
 //
-// The intent is for Nayrouz Studio's printed keepsakes to use this same list,
-// so a free preview and a print agree. Nothing in the shop reads it yet.
+// Nayrouz Studio's printed keepsakes use this same list and rules, through the
+// Python twin (scripts/reference/coptic_names.py, held identical by
+// names-parity.test.ts), so a free preview and a print agree.
 
 import names from '../../texts/names.json';
 
@@ -20,18 +22,23 @@ import { ALPHABET } from './alphabet';
 export interface NameEntry {
   name: string;
   also: string[];
-  /** null until the church reader gives a spelling no source settled */
+  /** null while no church text gives a spelling (the app spells the name by sound) */
   coptic: string | null;
   for: string;
   source: string;
   checked: boolean;
+  /**
+   * "greek" for a saint's name no church text spells, written as its Greek spelling gives it (the app says
+   * "From the Greek", never "Church spelling"). Absent means a church text or the Bohairic New Testament gives it.
+   */
+  basis?: 'church' | 'greek';
 }
 
 export const NAMES: NameEntry[] = names as NameEntry[];
 
 /**
- * Whether the list has been through the church reader: at least one spelling
- * checked and none still waiting. The Names tab stays out of the published
+ * Whether the list has been reviewed: at least one spelling checked and none
+ * still waiting. The Names tab stays out of the published
  * app until then (dev builds always show it).
  */
 export function listReviewed(list: NameEntry[] = NAMES): boolean {
@@ -59,17 +66,18 @@ export function looseKey(s: string): string {
     .replace(/ee|y/g, 'i');
 }
 
-function index(includeUnchecked: boolean): Map<string, NameEntry> {
+/** Every spelling of every usable entry, by `looseKey`. Unchecked entries only when asked (dev builds). */
+export function indexOf(list: NameEntry[], includeUnchecked: boolean): Map<string, NameEntry> {
   const m = new Map<string, NameEntry>();
-  for (const e of NAMES) {
+  for (const e of list) {
     if (e.coptic === null || (!e.checked && !includeUnchecked)) continue;
     for (const n of [e.name, ...e.also]) m.set(looseKey(n), e);
   }
   return m;
 }
 
-const CHECKED = index(false);
-const ALL = index(true);
+const CHECKED = indexOf(NAMES, false);
+const ALL = indexOf(NAMES, true);
 
 export function lookup(name: string, includeUnchecked = false): NameEntry | null {
   const key = looseKey(name);
@@ -148,7 +156,8 @@ export function soundSpell(word: string): string {
  * them: O’Neil stays one word). Anything else separates them.
  */
 export function wordsOf(input: string): string[] {
-  return (input.normalize('NFC').match(/[\p{Script=Latin}\p{M}'’ʼʻ]+/gu) ?? []).filter((w) => looseKey(w));
+  // NFKC first: full-width letters (East Asian keyboards), ª, superscripts and Ⅲ become plain letters.
+  return (input.normalize('NFKC').match(/[\p{Script=Latin}\p{M}'’ʼʻ]+/gu) ?? []).filter((w) => looseKey(w));
 }
 
 /** Letters typed in another script (Arabic, Coptic…), which the tab can't spell from. */

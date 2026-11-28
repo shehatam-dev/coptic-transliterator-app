@@ -6,8 +6,8 @@ import { Icon, type IconName } from '@/components/Icon';
 import { listReviewed } from '@/lib/names';
 import { colors, theme } from '@/lib/theme';
 
-// The Names tab stays out of the published app until the church reader has
-// checked the name list (dev builds always show it). Its route still exists.
+// The Names tab stays out of the published app unless its name list is fully
+// reviewed (a test pins that it is; dev builds always show it).
 const SHOW_NAMES = __DEV__ || listReviewed();
 
 const icon = (name: IconName) =>

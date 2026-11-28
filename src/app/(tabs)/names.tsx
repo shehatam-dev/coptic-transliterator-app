@@ -11,12 +11,12 @@ import { canShareCard, canShareFiles, prepareShareCard, shareNameCard, type BySo
 import { colors } from '@/lib/theme';
 
 // In development the list's unchecked spellings show too, marked as unchecked,
-// so they can be looked at before the church reader signs them off. The
+// so they can be looked at before they are checked against the church's texts. The
 // published build never shows one (and hides this tab until the list is
 // reviewed: see listReviewed and the tabs layout).
 const SHOW_UNCHECKED = __DEV__;
 
-const EXAMPLES = ['Mina', 'Marina', 'Kirollos', 'Mariam', 'Olivia'];
+const EXAMPLES = ['Mina', 'Demiana', 'Kirollos', 'Mariam', 'Olivia'];
 
 const SHARE_TEXT: Record<ShareOutcome, string> = {
   shared: 'Shared.',
@@ -111,6 +111,15 @@ export default function NamesScreen() {
                   </View>
                 );
               }
+              if (p.entry.checked && p.entry.basis === 'greek') {
+                return (
+                  <View key={i} style={[s.badge, s.badgeGreek]}>
+                    <Text style={[s.badgeText, { color: colors.accent }]}>
+                      {who}From the Greek · {p.entry.for}
+                    </Text>
+                  </View>
+                );
+              }
               return p.entry.checked ? (
                 <View key={i} style={[s.badge, s.badgeChurch]}>
                   <Text style={[s.badgeText, { color: colors.greenSoft }]}>
@@ -179,8 +188,9 @@ export default function NamesScreen() {
 
       <Card title="About these spellings" entering={FadeInDown.duration(400).delay(80)}>
         <Text style={s.about}>
-          A saint’s or Bible name is written the way the church spells it, once a church reader has checked that
-          spelling. Any other name is spelled by sound, letter by letter, and says so.
+          A saint’s or Bible name is written the way the church’s own books spell it: the Midnight Psalmody’s
+          Commemoration of the Saints and the Coptic New Testament. A few names no church text spells follow their Greek
+          spelling, and say so. Any other name is spelled by sound, letter by letter, and says so.
         </Text>
         <Text style={[s.about, { marginTop: 8 }]}>The Names tab and its share card are made by Nayrouz Studio.</Text>
       </Card>
@@ -202,6 +212,7 @@ const s = StyleSheet.create({
   badge: { borderRadius: 999, paddingVertical: 6, paddingHorizontal: 12, borderWidth: 1 },
   badgeChurch: { backgroundColor: colors.green + '1f', borderColor: colors.green + '55' },
   badgeSound: { backgroundColor: colors.amber + '1a', borderColor: colors.amber + '55' },
+  badgeGreek: { backgroundColor: colors.accent + '1a', borderColor: colors.accent + '55' },
   badgeText: { fontSize: 12.5, fontWeight: '600', textAlign: 'center' },
 
   subLabel: { fontSize: 11, fontWeight: '700', color: colors.textDim, textTransform: 'uppercase', letterSpacing: 1.5, marginBottom: 8, textAlign: 'center', width: '100%' },

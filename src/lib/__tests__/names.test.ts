@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest';
 import {
   NAMES,
   hasOtherScript,
+  indexOf,
   lettersOf,
   listReviewed,
   looseKey,
@@ -82,13 +83,44 @@ describe('lookup', () => {
   });
 
   it('skips entries with no spelling yet, and empty input', () => {
-    expect(lookup('Demiana', true)).toBeNull();
+    expect(lookup('Catherine', true)).toBeNull();
     expect(lookup('  ', true)).toBeNull();
+  });
+
+  it('keeps an unchecked spelling out unless asked (on a list that has one)', () => {
+    const e: NameEntry = { name: 'Zed', also: [], coptic: 'Ⲍⲉⲇ', for: 'x', source: 'x', checked: false };
+    expect(indexOf([e], false).get('zed')).toBeUndefined();
+    expect(indexOf([e], true).get('zed')).toBe(e);
+  });
+
+  it('has the review\'s spellings', () => {
+    expect(lookup('Demiana')?.coptic).toBe('Ⲇⲩⲙⲓⲁⲛⲏ');
+    expect(lookup('Apollos')?.coptic).toBe('Ⲁⲡⲟⲗⲗⲱ'); // the New Testament's, not St. Apollo's Ⲁⲡⲟⲗⲗⲟ
+    expect(lookup('Apollo')?.coptic).toBe('Ⲁⲡⲟⲗⲗⲟ');
+  });
+
+  it('keeps the five Greek-derived spellings marked (or their badge would claim the church spells them)', () => {
+    const greek = NAMES.filter((n) => n.basis === 'greek').map((n) => n.name).sort();
+    expect(greek).toEqual(['Chloe', 'Christina', 'Marina', 'Theodora', 'Youstina']);
+    for (const e of NAMES.filter((n) => /follows the Greek|no church text/i.test(n.source) && n.coptic !== null)) {
+      expect(e.basis, e.name).toBe('greek');
+    }
+  });
+
+  it('marks the Greek-derived spellings as such, with a source that says so', () => {
+    for (const e of NAMES.filter((n) => n.basis !== undefined)) {
+      expect(['church', 'greek'], e.name).toContain(e.basis);
+      if (e.basis === 'greek') expect(e.source, e.name).toMatch(/Greek/);
+    }
   });
 });
 
 describe('listReviewed', () => {
   const entry = (coptic: string | null, checked: boolean): NameEntry => ({ name: 'X', also: [], coptic, for: 'x', source: 'x', checked });
+
+  it('holds for the shipped list, so an unchecked addition fails CI instead of hiding the live tab', () => {
+    expect(listReviewed()).toBe(true);
+  });
 
   it('is true only when every spelling has been checked', () => {
     expect(listReviewed([entry('Ⲁ', true), entry(null, false)])).toBe(true);

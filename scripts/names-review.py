@@ -26,18 +26,15 @@ _spec = importlib.util.spec_from_file_location("coptictranslit", ROOT / "scripts
 ct = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(ct)
 
-# Things only a reader can settle; each is about an entry above it on the sheet.
+# What the 27 Nov 2026 source review (texts/names-review.md) could not settle from a church text.
 QUESTIONS = [
-    "St. Moses the Black: the Bible's Ⲙⲱⲩⲥⲏⲥ, or Ⲙⲟⲥⲉⲥ (one Wikipedia article's form)?",
-    "St. Abraam, Bishop of Faiyum: is his name written Ⲁⲃⲣⲁⲁⲙ, like Abraham's?",
-    "Mary → Ⲙⲁⲣⲓⲁ and Mariam → Ⲙⲁⲣⲓⲁⲙ: are both right, as separate names?",
-    "Anthony → Ⲁⲛⲧⲱⲛⲓ (as in “Abba Antoni”) or Ⲁⲛⲧⲱⲛⲓⲟⲥ?",
-    "Athanasius → Ⲁⲑⲁⲛⲁⲥⲓⲟⲥ: the source gave only Ⲁⲑⲁⲛⲁⲥⲓⲟⲩ (“of Athanasius”).",
-    "Macarius → Ⲙⲁⲕⲁⲣⲓ (as in “Abba Makari”) or Ⲙⲁⲕⲁⲣⲓⲟⲥ?",
-    "Abanoub → Ⲁⲡⲁ Ⲁⲛⲟⲩⲃ, two words (“Apa Anoub”), or one?",
-    "Philemon → Ⲫⲩⲗⲓⲙⲱⲛ and Elisha → Ⲉⲗⲓⲥⲉⲟⲥ are as Horner's New Testament spells them: right for a name?",
-    "Chloe → Ⲭⲗⲟⲏ: the New Testament has only Ⲛⲁⲭⲗⲟⲏⲥ (“those of Chloe”). Is Ⲭⲗⲟⲏ right on its own?",
-    "Nicholas → Ⲛⲓⲕⲟⲗⲁⲟⲥ is the spelling of Nicolas the Deacon (Acts 6:5). Is it right for St. Nicholas of Myra too?",
+    "Marina → Ⲙⲁⲣⲓⲛⲁ, Youstina → Ⲓⲟⲩⲥⲧⲓⲛⲁ, Christina → Ⲭⲣⲓⲥⲧⲓⲛⲁ, Theodora → Ⲑⲉⲟⲇⲱⲣⲁ, Chloe → Ⲭⲗⲟⲏ follow their Greek spellings; no church text was found that names them (the app says “From the Greek”). Right?",
+    "Irene: Ⲓⲣⲏⲛⲏ or Ϩⲓⲣⲏⲛⲏ? (Left blank, spelled by sound, until settled.)",
+    "Moses → Ⲙⲱⲩⲥⲏⲥ, the prophet's spelling. The Commemoration spells St. Moses the Strong Ⲙⲱⲥⲏ. Should a Moussa named after him get Ⲙⲱⲥⲏ?",
+    "Theodore → Ⲑⲉⲱⲇⲟⲣⲟⲥ and Gregory → Ⲅⲣⲓⲅⲟⲣⲓⲟⲥ follow the Psalmody; the liturgy also spells Ⲑⲉⲟⲇⲱⲣⲟⲥ and Ⲅⲣⲏⲅⲟⲣⲓⲟⲥ. Which for a name?",
+    "Catherine, Verena, Dolagi, Rewis: how does the church write them? (St. Rewis is Ⲧⲉϫⲓ in the Commemoration, a different name from Rewis.)",
+    "Philemon → Ⲫⲩⲗⲓⲙⲱⲛ (as Horner spells it): right for a name?",
+    "Theodore → Ⲑⲉⲱⲇⲟⲣⲟⲥ (the Commemoration). Pope Tawadros II is Ⲑⲉⲟⲇⲟⲣⲟⲥ in the Litany of the Fathers: should a Tawadros named after him get that?",
 ]
 
 # The sound rules in src/lib/names.ts (RULES and SINGLE), every one of them, as the reader should see them. The
