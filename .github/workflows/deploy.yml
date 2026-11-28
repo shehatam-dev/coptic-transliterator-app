@@ -12,11 +12,18 @@ on:
       - 'CLAUDE.md'
   workflow_dispatch:
 
+# Read-only, and no credentials left in the checkout: the job runs `npm install`, so a compromised package must
+# not be able to push here (this repo's names list is what nayrouz-studio-shop prints keepsakes from).
+permissions:
+  contents: read
+
 jobs:
   deploy:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
       - uses: actions/setup-node@v7
         with:
           node-version-file: .nvmrc
