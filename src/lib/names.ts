@@ -46,8 +46,12 @@ export function listReviewed(list: NameEntry[] = NAMES): boolean {
   return spelled.length > 0 && spelled.every((e) => e.checked);
 }
 
-/** Where "Order it printed" goes. null until the Etsy listing exists: no link is shown. */
-export const ORDER_URL: string | null = null;
+/**
+ * Where "Order it printed" goes: the shop's Coptic Name Keepsakes section (the ornament and the print, published Nov 29
+ * 2026). The shop's own address, so Etsy counts the visit as seller-driven (Share & Save: it redirects with
+ * etsrc=sdt). null would hide the link.
+ */
+export const ORDER_URL: string | null = 'https://nayrouzstudio.etsy.com/?section_id=61724018';
 
 /**
  * A spelling-insensitive key, so Yousef and Yusef, or Meena and Mina, find one
