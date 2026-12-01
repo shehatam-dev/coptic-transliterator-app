@@ -6,6 +6,7 @@ import { LinkRow } from '@/components/LinkRow';
 import { Card, Screen } from '@/components/Screen';
 import { SourceCredit } from '@/components/SourceCredit';
 import { BOOKS, copticVerseCount, findBook, SEASON_LABEL } from '@/lib/coptish';
+import { SITE_URL } from '@/lib/site';
 import { colors, fonts } from '@/lib/theme';
 
 export function generateStaticParams(): { book: string }[] {
@@ -34,7 +35,7 @@ export default function BookScreen() {
           name="description"
           content={`The ${name} in Coptic, with an English-letter reading under each word and the English translation. Free, no account, works offline.`}
         />
-        <link rel="canonical" href={`/library/${book.slug}`} />
+        <link rel="canonical" href={`${SITE_URL}/library/${book.slug}`} />
       </Head>
       {book.subtitle || book.group ? <Text style={s.lede}>{book.subtitle ?? book.group}</Text> : null}
       <Card>

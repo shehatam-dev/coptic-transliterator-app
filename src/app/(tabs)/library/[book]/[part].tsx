@@ -8,6 +8,7 @@ import { LinkRow } from '@/components/LinkRow';
 import { Card, Screen } from '@/components/Screen';
 import { SourceCredit } from '@/components/SourceCredit';
 import { BOOKS, copticVerseCount, findBook, findPart, neighbours, SEASON_LABEL, type Section, sectionHeading } from '@/lib/coptish';
+import { SITE_URL } from '@/lib/site';
 import { translit } from '@/lib/translit';
 import { CARD_MAX, colors, fonts } from '@/lib/theme';
 
@@ -47,7 +48,7 @@ export default function PartScreen() {
               : `${part.title} (${book.group ?? book.title}), in English, in its place in the service. Free, no account, works offline.`
           }
         />
-        <link rel="canonical" href={`/library/${book.slug}/${part.slug}`} />
+        <link rel="canonical" href={`${SITE_URL}/library/${book.slug}/${part.slug}`} />
       </Head>
       {part.season ? <Text style={s.season}>{SEASON_LABEL[part.season]}</Text> : null}
       {part.sections.map((sec, i) => (

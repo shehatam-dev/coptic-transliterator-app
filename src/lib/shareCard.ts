@@ -12,6 +12,7 @@
 // replacing one of them means bumping ASSET_VERSION, or returning visitors
 // keep the old file.
 import { ASSET_VERSION } from '@/lib/assets';
+import { SITE_URL } from '@/lib/site';
 
 const W = 1080;
 const H = 1920;
@@ -21,8 +22,8 @@ const NIGHT = '#1B2547';
 const GOLD = '#D4A24C';
 const IVORY = '#F3ECE0';
 
-export const APP_URL = 'https://coptic-transliterator-app.web.app/names';
-const APP_LABEL = 'COPTIC-TRANSLITERATOR-APP.WEB.APP/NAMES';
+export const APP_URL = `${SITE_URL}/names`;
+const APP_LABEL = APP_URL.replace(/^https:\/\//, '').toUpperCase();
 
 let ready: Promise<HTMLImageElement> | null = null;
 

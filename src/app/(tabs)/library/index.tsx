@@ -9,6 +9,7 @@ import { Card, Screen } from '@/components/Screen';
 import { SourceCredit } from '@/components/SourceCredit';
 import { BOOKS } from '@/lib/coptish';
 import { LIBRARY } from '@/lib/library';
+import { SITE_URL } from '@/lib/site';
 import { translit } from '@/lib/translit';
 import { colors, fonts } from '@/lib/theme';
 
@@ -31,7 +32,7 @@ export default function LibraryScreen() {
           name="description"
           content="The Midnight Praises (Tasbeha), the Doxologies and the Liturgy of St. Basil in Coptic, with an English-letter reading under every word and the English translation. Free, no account, works offline."
         />
-        <link rel="canonical" href="/library" />
+        <link rel="canonical" href={`${SITE_URL}/library`} />
       </Head>
       <Card title="The books">
         {BOOKS.map((b, i) => {
