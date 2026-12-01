@@ -17,9 +17,112 @@ Usage:
 import re
 import unicodedata
 
-__version__ = "2.0.0"
+__version__ = "2.1.0"
 
 __all__ = ["CopticTransliterator", "translit", "translit_with_warnings"]
+
+
+# Overline marks: the supralinear stroke, the macron, the double overline and
+# the half marks (U+FE24-FE26) that some fonts and keyboards use instead.
+OVERLINES = "\u0304\u0305\u033f\ufe24\ufe25\ufe26"
+
+# A word: Coptic letters with their combining marks.
+WORD = re.compile(r"[\u2c80-\u2cff\u03e2-\u03ef\u0300-\u036f\ufe20-\ufe2f]+")
+
+# Nomina sacra: the overlined abbreviations of the liturgical books, written
+# out in full so the ordinary rules read them (Ⲡⲭ̅ⲥ̅ is read "Pikhristos",
+# never "pkhs"). Keys are the abbreviation's letters, lowercase, marks removed.
+# A key matches at the END of a word, so an article or prefix stays in front
+# (ⲡⲉⲛⲟ̅ⲥ̅ -> ⲡⲉⲛϭⲟⲓⲥ, ⲙ̀Ⲡⲟ̅ⲥ̅ -> ⲙ̀Ⲡ̀ϭⲟⲓⲥ), and only when every overlined
+# letter of the word lies inside the match: a stroke over other letters (as in
+# Sahidic ⲡ̅ⲛ̅ⲟⲩⲧⲉ) is left alone. The match needs at least two overlined
+# letters, so one stray stroke on an ordinary word's last letter (ⲛⲟⲙⲟⲥ̅) can't
+# turn it into an abbreviation. Longer keys are tried first.
+NOMINA_SACRA = [
+    ("ⲓⲗⲏⲙ", "ⲓⲉⲣⲟⲩⲥⲁⲗⲏⲙ"),       # Jerusalem
+    ("ⲡⲭⲥ", "ⲡⲓⲭⲣⲓⲥⲧⲟⲥ"),         # the Christ
+    ("ⲓⲏⲥ", "ⲓⲏⲥⲟⲩⲥ"),            # Jesus
+    ("ⲡⲟⲥ", "ⲡ\u0300ϭⲟⲓⲥ"),        # the Lord
+    ("ⲉⲑⲩ", "ⲉⲑⲟⲩⲁⲃ"),            # holy
+    ("ⲥⲱⲣ", "ⲥⲱⲧⲏⲣ"),             # Saviour
+    ("ⲡⲛⲁ", "ⲡ\u0300ⲛⲉⲩⲙⲁ"),       # Spirit
+    ("ⲇⲁⲇ", "ⲇⲁⲩⲓⲇ"),             # David
+    ("ⲭⲥ", "ⲭⲣⲓⲥⲧⲟⲥ"),            # Christ
+    ("ⲟⲥ", "ϭⲟⲓⲥ"),               # Lord
+    ("ⲁⲗ", "ⲁⲗⲗⲏⲗⲟⲩⲓⲁ"),          # alleluia
+    ("ⲭⲉ", "ⲭⲉⲣⲉ"),               # hail (the refrain)
+    ("ⲑⲥ", "ⲑⲉⲟⲥ"),               # God (Greek)
+]
+
+# Ⲫϯ (God) is written short with no overline at all, alone or after a one-letter
+# preposition (ⲙ̀Ⲫϯ, ⲉ̀Ⲫϯ, ⲛ̀Ⲫϯ), and is read Ⲫ̀ⲛⲟⲩϯ.
+PHNOUTI = "ⲫ\u0300ⲛⲟⲩϯ"
+PHNOUTI_PREFIXES = "ⲙⲛⲉ"
+
+# Letters as numbers, when a whole word is overlined: (ⲅ̅) is 3, ⲣ̅ⲛ̅ is 150. A
+# double overline (U+033F) means thousands, which this doesn't read: such a word
+# stays letters.
+NUMERALS = {
+    "ⲁ": 1, "ⲃ": 2, "ⲅ": 3, "ⲇ": 4, "ⲉ": 5, "ⲋ": 6, "ⲍ": 7, "ⲏ": 8, "ⲑ": 9,
+    "ⲓ": 10, "ⲕ": 20, "ⲗ": 30, "ⲙ": 40, "ⲛ": 50, "ⲝ": 60, "ⲟ": 70, "ⲡ": 80, "ϥ": 90,
+    "ⲣ": 100, "ⲥ": 200, "ⲧ": 300, "ⲩ": 400, "ⲫ": 500, "ⲭ": 600, "ⲯ": 700, "ⲱ": 800, "ⳁ": 900,
+}
+
+
+def _is_mark(c):
+    """The combining marks of a WORD (the same ranges as its pattern)."""
+    return "\u0300" <= c <= "\u036f" or "\ufe20" <= c <= "\ufe2f"
+
+
+def _numeral(letters):
+    """The number an all-overlined word writes, or None when it isn't one: at
+    most one letter per place, hundreds then tens then units. A lone ⲙ\u0305 or ⲛ\u0305 is
+    Sahidic's overlined preposition, not 40 or 50."""
+    if letters in ("ⲙ", "ⲛ"):
+        return None
+    total, last_place = 0, 3
+    for c in letters:
+        value = NUMERALS.get(c)
+        if value is None:
+            return None
+        place = 0 if value < 10 else 1 if value < 100 else 2
+        if place >= last_place:
+            return None
+        total += value
+        last_place = place
+    return total
+
+
+def _expand_word(match):
+    """One word with its abbreviation written out, or unchanged."""
+    word = match.group(0)
+    letters, starts, over = [], [], []
+    for i, c in enumerate(word):
+        if _is_mark(c):
+            if c in OVERLINES and over:
+                over[-1] = True
+        else:
+            letters.append(c)
+            starts.append(i)
+            over.append(False)
+    s = "".join(letters)
+
+    if s.endswith("ⲫϯ") and (len(s) == 2 or (len(s) == 3 and s[0] in PHNOUTI_PREFIXES)):
+        return word[:starts[-2]] + PHNOUTI
+
+    if True not in over:
+        return word
+    first = over.index(True)
+    for key, full in NOMINA_SACRA:
+        k = len(s) - len(key)
+        if k >= 0 and first >= k and over[k:].count(True) >= 2 and s.endswith(key):
+            return word[:starts[k]] + full
+
+    if False not in over and "\u033f" not in word:
+        number = _numeral(s)
+        if number is not None:
+            return str(number)
+    return word
 
 
 class CopticTransliterator:
@@ -82,9 +185,12 @@ class CopticTransliterator:
         # 1. Normalize input to decompose combining characters and lowercase immediately
         text = unicodedata.normalize("NFKD", text).lower()
 
+        # 1b. Write out the abbreviations: nomina sacra, Ⲫϯ, overlined numerals.
+        text = WORD.sub(_expand_word, text)
+
         # 2. Handle the Jinkim (grave accent ̀) before stripping other diacritics.
         # When over a consonant, it adds an 'e' sound before it (e.g., ⲛ̀ -> en).
-        text = re.sub(r"([ⲃⲅⲇⲍⲑⲕⲗⲙⲛⲝⲡⲣⲥⲧⲫⲭⲯϣϥϧϩϫϭϯ])̀", r"e\1", text)
+        text = re.sub(r"([ⲃⲅⲇⲍⲑⲕⲗⲙⲛⲝⲡⲣⲥⲧⲫⲭⲯϣϥϧϩϫϭϯ])\u0300", r"e\1", text)
 
         # 3. Remove any remaining combining diacritics (e.g., supralinear strokes over vowels)
         text = "".join(c for c in text if not unicodedata.combining(c))

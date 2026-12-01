@@ -90,6 +90,81 @@
     "unmapped": ""
   },
   {
+    "input": "Ϧⲉⲛ Ⲡⲭ̅ⲥ̅ Ⲓⲏ̅ⲥ̅ ⲡⲉⲛⲟ̅ⲥ̅. Ⲁⲙⲏⲛ ⲁ̅ⲗ̅",
+    "result": "khen pikhristos iesous penchois. amen allelouia",
+    "unmapped": ""
+  },
+  {
+    "input": "ⲙ̀Ⲡⲟ̅ⲥ̅ Ⲡ̀ⲟ̅ⲥ̅ ⲛⲁⲟ̅ⲥ̅ ⲧⲉⲛⲟ̅ⲥ̅ ⲉ̀Ⲡⲟ̅ⲥ̅",
+    "result": "emepchois epchois nachois tenchois eepchois",
+    "unmapped": ""
+  },
+  {
+    "input": "ⲛⲏⲉ̅ⲑ̅ⲩ̅ ⲉ̅ⲑ̅ⲩ ⲉ̀̅ⲑ̅ⲩ̅ ⲑⲏⲉ̅ⲑ̅ⲩ̅ ⲙ̀Ⲡⲭ̅ⲥ̅",
+    "result": "neethouab ethouab ethouab theethouab embikhristos",
+    "unmapped": ""
+  },
+  {
+    "input": "ⲡⲉⲛⲥ̅ⲱ̅ⲣ̅ ⲡⲓⲡ̅ⲛ̅ⲁ̅ ⲭ̅ⲉ̅ ⲓ̅ⲗ̅ⲏ̅ⲙ̅ ⲇ̅ⲁ̅ⲇ̅ ⲑ̅ⲥ̅",
+    "result": "pensoter piepnevma shere ierousalem david theos",
+    "unmapped": ""
+  },
+  {
+    "input": "ⲡⲓⲥ̅ⲣ̅ⲟ̅ⲥ̅ ⲓ̅ⲥ̅ⲗ̅",
+    "result": "pisros isl",
+    "unmapped": ""
+  },
+  {
+    "input": "ⲁ̿ ⲃ̿ⲣ̿",
+    "result": "a br",
+    "unmapped": ""
+  },
+  {
+    "input": "Ⲭⲉⲣⲉ ⲛⲉ Ⲙⲁⲣⲓⲁ: ⲡ̀ⲥⲱϯ ⲛ̀Ⲁ̀ⲇⲁⲙ ⲡⲉⲛⲓⲱⲧ: ⲭ̅ⲉ̅: Ⲑ̀ⲙⲁⲩ ⲙ̀Ⲡⲓⲙⲁⲙ̀ⲫⲱⲧ",
+    "result": "shere ne maria: epsoti enadam peniot: shere: ethmav embimaemphot",
+    "unmapped": ""
+  },
+  {
+    "input": "ⲭ︤ⲥ︥ ⲓ︦ⲏ︦ⲥ︦",
+    "result": "khristos iesous",
+    "unmapped": ""
+  },
+  {
+    "input": "ⲛ̀ⲧⲉ Ⲫϯ, ⲙ̀Ⲫϯ Ⲫ̀ϯ ⲉ̀Ⲫϯ: ⲫ̅ϯ̅ ⲛ̀Ⲫϯ",
+    "result": "ende ephnouti, emephnouti ephnouti eephnouti: ephnouti enephnouti",
+    "unmapped": ""
+  },
+  {
+    "input": "ⲁⲫϯ ⲡⲉⲛⲫϯ",
+    "result": "aphti penphti",
+    "unmapped": ""
+  },
+  {
+    "input": "(ⲅ̅) (ⲕ̅ⲇ̅) Ⲯⲁⲗⲙⲟⲥ ⲣ̅ⲙ̅ⲑ̅ ⲣ̅ⲛ̅ (Ⲑⲉⲟ̀ⲇⲟⲣⲟⲥ ⲃ̅) ⳁ̅ⲝ̅ⲋ̅ ⲓ̅",
+    "result": "(3) (24) psalmos 149 150 (theodoros 2) 966 10",
+    "unmapped": ""
+  },
+  {
+    "input": "ⲛ̅ ⲙ̅ ⲁ̅ⲃ̅ ⲡ̅ⲛ̅ⲟⲩⲧⲉ ⲥ̅ⲛ̅ⲧⲉ",
+    "result": "n m ab pnoute snde",
+    "unmapped": ""
+  },
+  {
+    "input": "ⲟⲥ ⲡⲉⲛⲟⲥ ⲭⲥ ⲁⲗ",
+    "result": "os penos khs al",
+    "unmapped": ""
+  },
+  {
+    "input": "ⲙ̅ⲡⲉⲭ︤ⲥ︥ ⲛⲟⲙⲟⲥ̅ ⲁⲅⲓⲟⲥ̅ ⲣ̅ⲛ",
+    "result": "mbekhs nomos agios rn",
+    "unmapped": ""
+  },
+  {
+    "input": "ϩ⳯ⲁ⳰ⲣ⳱",
+    "result": "har",
+    "unmapped": ""
+  },
+  {
     "input": "Ϫⲉ Ⲡⲉⲛⲓⲱⲧ ⲉⲧϧⲉⲛ ⲛⲓⲫⲏⲟⲩⲓ ⲙⲁⲣⲉϥⲧⲟⲩⲃⲟ ⲛ̀ϫⲉ ⲡⲉⲕⲣⲁⲛ",
     "result": "je peniot etkhen nipheoui mareftouvo enje pekran",
     "unmapped": ""

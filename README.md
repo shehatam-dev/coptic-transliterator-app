@@ -8,7 +8,7 @@
 - **📖 Interlinear view** — each Latin word rendered directly under its Coptic word.
 - **⌨️ On-screen Coptic keyboard** — type Coptic with no special keyboard installed, including the jinkim.
 - **📚 Text Library** — common liturgical texts, community-maintained in [`texts/library.json`](texts/library.json) (PRs welcome — it's a flat JSON array).
-- **🗣️ Pronunciation guide** — letter-by-letter Greco-Bohairic reference with context-sensitive variants.
+- **🗣️ Pronunciation guide** — letter-by-letter Greco-Bohairic reference with context-sensitive variants, and the abbreviations the books write under a line.
 - **✍️ Names** — any name written in Coptic letters: saints' and Bible names as the church's own books spell them (the Midnight Psalmody's Commemoration of the Saints and the Coptic New Testament, each with its source; see [texts/names-review.md](texts/names-review.md)); a few saints' names no church text spells follow their Greek spelling and say so; every other name is spelled by sound. On the web, a share card for Stories.
 - **🏠 Installable PWA** — add to home screen for an app-like experience.
 
@@ -16,7 +16,7 @@
 
 ## The engine
 
-[`src/lib/translit.ts`](src/lib/translit.ts) is a line-for-line TypeScript port of the canonical Python engine `coptictranslit` v2.0.0 (on [PyPI](https://pypi.org/project/coptictranslit/); vendored here at [`scripts/reference/coptictranslit.py`](scripts/reference/coptictranslit.py)). The two are pinned **byte-identical** by a golden parity suite: [`scripts/gen-golden.py`](scripts/gen-golden.py) runs the Python engine over the text library + edge cases and the vitest suite replays the results against the TS port. Rule changes must land in both engines together.
+[`src/lib/translit.ts`](src/lib/translit.ts) is a line-for-line TypeScript port of the canonical Python engine `coptictranslit` v2.1.0, kept here at [`scripts/reference/coptictranslit.py`](scripts/reference/coptictranslit.py) (v2.0.0 is on [PyPI](https://pypi.org/project/coptictranslit/)). v2.1.0 reads the abbreviations of the liturgical books in full: the overlined holy names (Ⲡⲭ̅ⲥ̅ → pikhristos, ⲡⲉⲛⲟ̅ⲥ̅ → penchois, ⲉ̅ⲑ̅ⲩ̅ → ethouab), Ⲫϯ (ephnouti), and overlined numerals (ⲣ̅ⲛ̅ → 150). The two are pinned **byte-identical** by a golden parity suite: [`scripts/gen-golden.py`](scripts/gen-golden.py) runs the Python engine over the text library + edge cases and the vitest suite replays the results against the TS port. Rule changes must land in both engines together.
 
 ## Development
 
