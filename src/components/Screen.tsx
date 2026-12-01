@@ -8,12 +8,14 @@
 // came, the Transliterate cards stayed invisible on an iPhone's cold start
 // (always, with Reduce Motion on). Every route is prerendered, so this holds
 // for every screen; a test (no-entering.test.ts) keeps it so.
+import { type Href, Link } from 'expo-router';
 import { type ReactNode, useId } from 'react';
-import { ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Svg, { Defs, RadialGradient, Rect, Stop } from 'react-native-svg';
 
 import { Cross } from '@/components/Cross';
+import { Icon } from '@/components/Icon';
 import { CARD_MAX, colors, fonts } from '@/lib/theme';
 
 /** The navy of the captions screen: lighter at the top centre, deepening to the foot. */
@@ -35,7 +37,16 @@ function Backdrop() {
   );
 }
 
-export function Screen({ title, children }: { title: string; children: ReactNode }) {
+export function Screen({
+  title,
+  back,
+  children,
+}: {
+  title: string;
+  /** A link up a level (a Library page back to its book), shown above the title. */
+  back?: { label: string; href: Href };
+  children: ReactNode;
+}) {
   // Clear the status bar in full-screen web mode; 40 was tuned for browser
   // tabs (insets 0) and stays the floor.
   const insets = useSafeAreaInsets();
@@ -50,6 +61,18 @@ export function Screen({ title, children }: { title: string; children: ReactNode
             <Text style={s.byline}>by Nayrouz Studio</Text>
           </View>
         </View>
+        {back ? (
+          <View style={s.backRow}>
+            {/* dismissTo: back down the Library's stack when the page is in it,
+                a fresh push when the page was opened from a link. */}
+            <Link href={back.href} dismissTo asChild>
+              <Pressable style={s.back}>
+                <Icon name="chevron-left" size={15} color={colors.gold} />
+                <Text style={s.backText}>{back.label}</Text>
+              </Pressable>
+            </Link>
+          </View>
+        ) : null}
         <Text style={s.screenTitle} accessibilityRole="header">
           {title}
         </Text>
@@ -83,6 +106,10 @@ const s = StyleSheet.create({
   topBar: { width: '100%', maxWidth: CARD_MAX, flexDirection: 'row', alignItems: 'center', gap: 10, marginBottom: 22 },
   wordmark: { fontFamily: fonts.title, color: colors.text, fontSize: 13, fontWeight: '700', letterSpacing: 2.6 },
   byline: { fontFamily: fonts.italic, fontStyle: 'italic', color: colors.textDim, fontSize: 14, marginTop: 1 },
+
+  backRow: { width: '100%', maxWidth: CARD_MAX, marginTop: -8, marginBottom: 8 },
+  back: { flexDirection: 'row', alignItems: 'center', gap: 4, alignSelf: 'flex-start', paddingVertical: 6, paddingRight: 8 },
+  backText: { fontSize: 13, fontWeight: '600', color: colors.gold, letterSpacing: 0.3 },
 
   screenTitle: { width: '100%', maxWidth: CARD_MAX, fontFamily: fonts.title, fontSize: 27, fontWeight: '700', color: colors.text, letterSpacing: 0.5 },
   ruleRow: { width: '100%', maxWidth: CARD_MAX, marginTop: 10, marginBottom: 20 },

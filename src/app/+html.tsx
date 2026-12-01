@@ -5,13 +5,7 @@ import { ScrollViewStyleReset } from 'expo-router/html';
 import { type PropsWithChildren } from 'react';
 
 import { ASSET_VERSION } from '@/lib/assets';
-import { listReviewed } from '@/lib/names';
 import { colors } from '@/lib/theme';
-
-// Search snippets and link previews mention names only once the Names tab is in the published app.
-const DESCRIPTION = listReviewed()
-  ? 'Transliterate Coptic text to Latin script — follow along with Coptic Orthodox services — and see your name in Coptic letters. Works offline.'
-  : 'Transliterate Coptic text to Latin script — follow along with Coptic Orthodox services. Works offline.';
 
 // Nayrouz Studio's faces (public/fonts, OFL, subset WOFF2): Cinzel for titles,
 // Cormorant italic for the byline, Noto Sans Coptic so Coptic reads the same on
@@ -41,10 +35,7 @@ export default function Root({ children }: PropsWithChildren) {
         <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
         <meta name="apple-mobile-web-app-title" content="Coptic" />
         <meta name="theme-color" content={colors.bg} />
-        <meta
-          name="description"
-          content={DESCRIPTION}
-        />
+        {/* The page description is set in _layout.tsx (Head), so a Library page's own replaces it. */}
         {/* Served from public/ (copied into dist by expo export). The
             apple-touch-icon is what gives the iOS home-screen shortcut a real
             icon instead of a page screenshot. */}

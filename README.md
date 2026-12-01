@@ -7,7 +7,7 @@
 - **⚡ Instant, offline transliteration** — the rule engine runs entirely on your device; nothing is sent anywhere and it works with no connection (pew-proof).
 - **📖 Interlinear view** — each Latin word rendered directly under its Coptic word.
 - **⌨️ On-screen Coptic keyboard** — type Coptic with no special keyboard installed, including the jinkim.
-- **📚 Text Library** — common liturgical texts, community-maintained in [`texts/library.json`](texts/library.json) (PRs welcome — it's a flat JSON array).
+- **📚 Text Library** — the Sunday Midnight Praises (Tasbeha), the Doxologies, Matins Raising of Incense and the Divine Liturgy (St. Basil's), verse by verse in Coptic with the reading under every word and the English translation, each hymn on its own page. The texts come from the [Coptish Datastore](https://github.com/markrofail/coptish-datastore) (MPL-2.0; see [`texts/coptish/`](texts/coptish/)); short everyday responses are community-maintained in [`texts/library.json`](texts/library.json) (PRs welcome — it's a flat JSON array).
 - **🗣️ Pronunciation guide** — letter-by-letter Greco-Bohairic reference with context-sensitive variants, and the abbreviations the books write under a line.
 - **✍️ Names** — any name written in Coptic letters: saints' and Bible names as the church's own books spell them (the Midnight Psalmody's Commemoration of the Saints and the Coptic New Testament, each with its source; see [texts/names-review.md](texts/names-review.md)); a few saints' names no church text spells follow their Greek spelling and say so; every other name is spelled by sound. On the web, a share card for Stories.
 - **🏠 Installable PWA** — add to home screen for an app-like experience.
@@ -41,3 +41,4 @@ MIT — see the sibling repos — except:
 
 - `public/fonts/` — Cinzel, Cormorant Garamond and Noto Sans Coptic, subset to WOFF2, under the SIL Open Font License 1.1 (each licence beside its font).
 - `public/share/cross.svg` — the cross artwork of Nayrouz Studio, all rights reserved.
+- `texts/coptish/` — liturgical texts extracted from the [Coptish Datastore](https://github.com/markrofail/coptish-datastore), under the Mozilla Public License 2.0 (licence and source commit beside them). The rest of the app is unaffected (MPL-2.0 is file-level).
