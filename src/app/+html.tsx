@@ -13,10 +13,32 @@ import { colors } from '@/lib/theme';
 // text. The share card loads the same files under the same URLs. Focus rings
 // are the gold, not the browser's blue.
 const v = `?v=${ASSET_VERSION}`;
+// The three faces, declared once: FONT_FACES and the offline list both read them.
+const FONTS = {
+  cinzel: `/fonts/Cinzel.woff2${v}`,
+  cormorant: `/fonts/Cormorant-Italic.woff2${v}`,
+  coptic: `/fonts/NotoSansCoptic.woff2${v}`,
+};
+// Register the service worker, then hand it this first visit's files (the page,
+// the bundle, the fonts), which loaded before it could see them, so one visit is
+// enough to work offline in church. See public/sw.js.
+const REGISTER_SW = `if ('serviceWorker' in navigator && location.hostname !== 'localhost') {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('/sw.js');
+    navigator.serviceWorker.ready.then(function (reg) {
+      var urls = [location.origin + location.pathname].concat(${JSON.stringify(Object.values(FONTS))});
+      performance.getEntriesByType('resource').forEach(function (e) {
+        if (e.name.indexOf(location.origin + '/') === 0) urls.push(e.name);
+      });
+      if (reg.active) reg.active.postMessage({ type: 'cache', urls: urls });
+    });
+  });
+}`;
+
 const FONT_FACES = `
-@font-face { font-family: "NS Cinzel"; src: url(/fonts/Cinzel.woff2${v}) format("woff2"); font-weight: 400 900; font-display: swap; }
-@font-face { font-family: "NS Cormorant"; src: url(/fonts/Cormorant-Italic.woff2${v}) format("woff2"); font-weight: 300 700; font-style: italic; font-display: swap; }
-@font-face { font-family: "NS Coptic"; src: url(/fonts/NotoSansCoptic.woff2${v}) format("woff2"); font-display: swap; }
+@font-face { font-family: "NS Cinzel"; src: url(${FONTS.cinzel}) format("woff2"); font-weight: 400 900; font-display: swap; }
+@font-face { font-family: "NS Cormorant"; src: url(${FONTS.cormorant}) format("woff2"); font-weight: 300 700; font-style: italic; font-display: swap; }
+@font-face { font-family: "NS Coptic"; src: url(${FONTS.coptic}) format("woff2"); font-display: swap; }
 :focus-visible { outline: 2px solid ${colors.gold}; outline-offset: 2px; }
 `;
 
@@ -47,12 +69,7 @@ export default function Root({ children }: PropsWithChildren) {
         <ScrollViewStyleReset />
         {/* Offline: register the service worker (public/sw.js). Skipped on
             localhost so the dev server's bundles never get cached. */}
-        <script
-          dangerouslySetInnerHTML={{
-            __html:
-              "if ('serviceWorker' in navigator && location.hostname !== 'localhost') { window.addEventListener('load', function () { navigator.serviceWorker.register('/sw.js'); }); }",
-          }}
-        />
+        <script dangerouslySetInnerHTML={{ __html: REGISTER_SW }} />
       </head>
       <body style={{ backgroundColor: colors.bg }}>{children}</body>
     </html>
