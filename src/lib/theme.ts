@@ -1,64 +1,51 @@
-// Shared Lumen theme tokens — same values as net-worth-tracker and
-// marketplace-selling so the three apps feel like siblings. One StyleSheet
-// per screen; these are just colors.
+// Nayrouz Studio's look (Dec 2026): the deep navy, ivory and gold of the
+// live-captions big screen (church-live-captions/captions/static/screen.css),
+// with its gold Coptic cross. Coptic reads in ivory and its Latin reading in
+// gold, as the captions put the spoken Arabic in ivory and its English in
+// gold. Dark only, like the screen: the app is read in a dim church.
+//
+// App-specific: the sibling apps' tokens differ (Ledger, Daylight), and the
+// shared behaviour components (PressableScale, AnimatedNumber) never read this.
+import { Platform } from 'react-native';
 
-// Lumen surface/effect tokens (shared by value across the sibling apps —
-// keep them in sync, don't redesign here).
-export const theme = {
-  bg: {
-    base: '#0b1024',
-    mid: '#131c33',
-    end: '#171233',
-  },
+export const colors = {
+  bg: '#151a2c',
+  bgTop: '#1d2238',
+  bgDeep: '#0e111d',
+  tabBar: '#10142a',
 
-  glass: {
-    fill: 'rgba(255, 255, 255, 0.055)',
-    fillStrong: 'rgba(255, 255, 255, 0.08)',
-    border: 'rgba(255, 255, 255, 0.12)',
-    divider: 'rgba(255, 255, 255, 0.07)',
-    blurIntensity: 24,
-  },
+  card: 'rgba(243, 238, 226, 0.045)',
+  cardBorder: 'rgba(243, 238, 226, 0.10)',
+  inputBg: 'rgba(14, 17, 29, 0.55)',
+  inputBorder: 'rgba(243, 238, 226, 0.16)',
+  goldLine: 'rgba(217, 166, 74, 0.22)',
 
-  text: {
-    primary: '#eef0f8',
-    secondary: '#b9c1d9',
-    muted: '#8f97b4',
-  },
+  // Every text colour clears 4.5:1 on a card over the navy.
+  text: '#f3eee2',
+  textSoft: '#e4dfd2',
+  textMid: '#c4c6d2',
+  textDim: '#a7abbd',
 
-  brand: '#cdd6ff',
-  accent: '#38bdf8',
+  gold: '#e3b65c',
+  goldDeep: '#d9a64a',
+  onGold: '#151a2c',
 
-  pos: '#7ee2b0',
-  neg: '#ff9d9d',
-
-  radius: {
-    card: 24,
-    chip: 14,
-    pill: 999,
-  },
+  green: '#8fd6a8',
+  amber: '#f2b65a',
+  blue: '#b7c4ff',
 } as const;
 
-// Token names shared with the sibling apps' StyleSheets so Lumen components
-// drop in unchanged.
-export const colors = {
-  bg: theme.bg.base,
-  card: theme.glass.fill,
-  cardBorder: theme.glass.border,
-  inputBg: 'rgba(255, 255, 255, 0.05)',
-  inputBorder: theme.glass.border,
-  track: 'rgba(255, 255, 255, 0.09)',
+// Web fonts are declared in +html.tsx (public/fonts, OFL). A native build has
+// no such families, so it falls back to the system face.
+const web = (stack: string) => (Platform.OS === 'web' ? stack : undefined);
 
-  text: theme.text.primary,
-  textSoft: '#d7ddf2',
-  textMid: theme.text.secondary,
-  textDim: theme.text.muted,
-
-  accent: '#38bdf8',
-  green: '#34d399',
-  greenSoft: theme.pos,
-  red: '#f87171',
-  redSoft: theme.neg,
-  amber: '#fbbf24',
+export const fonts = {
+  /** Titles and the wordmark: Cinzel, the share card's and the shop's capitals. */
+  title: web('"NS Cinzel", Georgia, serif'),
+  /** Quiet italics (a text's meaning, the byline). */
+  italic: web('"NS Cormorant", Georgia, serif'),
+  /** Coptic text. The subset has no Latin, so spaces and punctuation fall back to the system face. */
+  coptic: web('"NS Coptic", system-ui, sans-serif'),
 } as const;
 
 export const CARD_MAX = 640;

@@ -1,7 +1,7 @@
 import { Stack } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 
-import { theme } from '@/lib/theme';
+import { colors } from '@/lib/theme';
 
 // Public tool — no auth gate; the tabs are the whole app.
 export default function RootLayout() {
@@ -11,7 +11,7 @@ export default function RootLayout() {
       <Stack
         screenOptions={{
           headerShown: false,
-          contentStyle: { backgroundColor: theme.bg.base },
+          contentStyle: { backgroundColor: colors.bg },
         }}>
         <Stack.Screen name="(tabs)" />
       </Stack>

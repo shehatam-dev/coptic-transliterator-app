@@ -53,3 +53,6 @@ serviceAccountKey.json
 
 # Church-reader review sheet (scripts/names-review.py)
 review/
+
+# Python
+__pycache__/

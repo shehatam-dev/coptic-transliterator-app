@@ -4,7 +4,7 @@
 import { StyleSheet, Text, View } from 'react-native';
 
 import { interlinearLines } from '@/lib/textUtils';
-import { colors } from '@/lib/theme';
+import { colors, fonts } from '@/lib/theme';
 
 interface Props {
   source: string;
@@ -38,6 +38,6 @@ const s = StyleSheet.create({
   line: { flexDirection: 'row', flexWrap: 'wrap', columnGap: 14, rowGap: 10, marginBottom: 10 },
   spacer: { height: 10 },
   pair: { alignItems: 'center' },
-  coptic: { fontSize: 18, color: colors.text, fontWeight: '600' },
-  latin: { fontSize: 12, color: colors.accent, marginTop: 1 },
+  coptic: { fontFamily: fonts.coptic, fontSize: 19, color: colors.text },
+  latin: { fontSize: 12.5, color: colors.gold, marginTop: 2, fontWeight: '500' },
 });

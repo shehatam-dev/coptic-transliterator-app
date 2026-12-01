@@ -1,55 +1,96 @@
-// Shared screen chrome: Lumen backdrop, scroll container, brand bar, glass
-// cards. Simplified from the sibling apps — this is a public tool, so there
-// is no auth/lock button.
-import { type ComponentProps, type ReactNode } from 'react';
+// Shared screen chrome in Nayrouz Studio's look: the navy backdrop, the
+// cross-and-wordmark header, a Cinzel title over a short gold rule, flat
+// cards, and the studio's credit at the foot (as the captions' resting card).
+//
+// Nothing here animates in. On the web a reanimated `entering` writes
+// `visibility:hidden` into the prerendered HTML, and only the CSS animation's
+// `animationstart` (after hydration) shows the content again. When that never
+// came, the Transliterate cards stayed invisible on an iPhone's cold start
+// (always, with Reduce Motion on). Every route is prerendered, so this holds
+// for every screen; a test (no-entering.test.ts) keeps it so.
+import { type ReactNode, useId } from 'react';
 import { ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import Svg, { Defs, RadialGradient, Rect, Stop } from 'react-native-svg';
 
-import { AppBackground } from '@/components/AppBackground';
-import { GlassCard } from '@/components/GlassCard';
-import { CARD_MAX, colors, theme } from '@/lib/theme';
+import { Cross } from '@/components/Cross';
+import { CARD_MAX, colors, fonts } from '@/lib/theme';
+
+/** The navy of the captions screen: lighter at the top centre, deepening to the foot. */
+function Backdrop() {
+  // Each tab mounts its own backdrop, so the gradient's id must be unique per page.
+  const id = `navy-${useId().replace(/[^a-zA-Z0-9_-]/g, '')}`;
+  return (
+    // explicit 100% size: on web an unsized <svg> defaults to 300x150
+    <Svg width="100%" height="100%" style={StyleSheet.absoluteFill} pointerEvents="none">
+      <Defs>
+        <RadialGradient id={id} cx="50%" cy="0%" r="100%" fx="50%" fy="0%">
+          <Stop offset="0" stopColor={colors.bgTop} />
+          <Stop offset="0.55" stopColor={colors.bg} />
+          <Stop offset="1" stopColor={colors.bgDeep} />
+        </RadialGradient>
+      </Defs>
+      <Rect x="0" y="0" width="100%" height="100%" fill={`url(#${id})`} />
+    </Svg>
+  );
+}
 
 export function Screen({ title, children }: { title: string; children: ReactNode }) {
   // Clear the status bar in full-screen web mode; 40 was tuned for browser
   // tabs (insets 0) and stays the floor.
   const insets = useSafeAreaInsets();
   return (
-    <AppBackground>
-      <ScrollView
-        style={s.main}
-        contentContainerStyle={[s.scroll, { paddingTop: Math.max(40, insets.top + 12) }]}>
+    <View style={s.root}>
+      <Backdrop />
+      <ScrollView style={s.main} contentContainerStyle={[s.scroll, { paddingTop: Math.max(40, insets.top + 12) }]}>
         <View style={s.topBar}>
-          <Text style={s.brand}>◆ Coptic Transliterator</Text>
+          <Cross size={26} color={colors.goldDeep} strokeWidth={7} />
+          <View>
+            <Text style={s.wordmark}>COPTIC TRANSLITERATOR</Text>
+            <Text style={s.byline}>by Nayrouz Studio</Text>
+          </View>
         </View>
-        <Text style={s.screenTitle}>{title}</Text>
+        <Text style={s.screenTitle} accessibilityRole="header">
+          {title}
+        </Text>
+        <View style={s.ruleRow}>
+          <View style={s.rule} />
+        </View>
         {children}
+        <View style={s.credit}>
+          <Cross size={16} color={colors.textDim} strokeWidth={8} />
+          <Text style={s.creditText}>NAYROUZ STUDIO</Text>
+        </View>
       </ScrollView>
-    </AppBackground>
+    </View>
   );
 }
 
-export function Card({
-  title,
-  entering,
-  children,
-}: {
-  title?: string;
-  entering?: ComponentProps<typeof GlassCard>['entering'];
-  children: ReactNode;
-}) {
+export function Card({ title, children }: { title?: string; children: ReactNode }) {
   return (
-    <GlassCard entering={entering}>
+    <View style={s.card}>
       {title ? <Text style={s.sectionHeader}>{title}</Text> : null}
       {children}
-    </GlassCard>
+    </View>
   );
 }
 
 const s = StyleSheet.create({
+  root: { flex: 1, backgroundColor: colors.bg },
   main: { flex: 1 },
-  scroll: { alignItems: 'center', padding: 20, paddingTop: 40, paddingBottom: 48 },
-  topBar: { width: '100%', maxWidth: CARD_MAX, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 16 },
-  brand: { color: theme.brand, fontSize: 16, fontWeight: '700', letterSpacing: 0.5 },
-  screenTitle: { width: '100%', maxWidth: CARD_MAX, fontSize: 24, fontWeight: '800', color: colors.text, marginBottom: 16 },
-  sectionHeader: { fontSize: 11, fontWeight: '700', color: colors.textDim, textTransform: 'uppercase', letterSpacing: 2, marginBottom: 12 },
+  scroll: { alignItems: 'center', padding: 20, paddingTop: 40, paddingBottom: 36 },
+
+  topBar: { width: '100%', maxWidth: CARD_MAX, flexDirection: 'row', alignItems: 'center', gap: 10, marginBottom: 22 },
+  wordmark: { fontFamily: fonts.title, color: colors.text, fontSize: 13, fontWeight: '700', letterSpacing: 2.6 },
+  byline: { fontFamily: fonts.italic, fontStyle: 'italic', color: colors.textDim, fontSize: 14, marginTop: 1 },
+
+  screenTitle: { width: '100%', maxWidth: CARD_MAX, fontFamily: fonts.title, fontSize: 27, fontWeight: '700', color: colors.text, letterSpacing: 0.5 },
+  ruleRow: { width: '100%', maxWidth: CARD_MAX, marginTop: 10, marginBottom: 20 },
+  rule: { width: 44, height: 1, backgroundColor: colors.goldDeep, opacity: 0.7 },
+
+  card: { width: '100%', maxWidth: CARD_MAX, borderRadius: 18, borderWidth: 1, borderColor: colors.cardBorder, backgroundColor: colors.card, padding: 20, marginBottom: 18 },
+  sectionHeader: { fontSize: 11, fontWeight: '700', color: colors.gold, textTransform: 'uppercase', letterSpacing: 2.4, marginBottom: 12 },
+
+  credit: { flexDirection: 'row', alignItems: 'center', gap: 8, marginTop: 14, opacity: 0.85 },
+  creditText: { fontFamily: fonts.title, color: colors.textDim, fontSize: 11, fontWeight: '700', letterSpacing: 3 },
 });

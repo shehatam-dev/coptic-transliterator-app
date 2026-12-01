@@ -1,14 +1,13 @@
 import * as Linking from 'expo-linking';
 import { useMemo, useState } from 'react';
 import { Platform, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
-import { FadeInDown } from 'react-native-reanimated';
 
 import { Icon } from '@/components/Icon';
 import { PressableScale } from '@/components/PressableScale';
 import { Card, Screen } from '@/components/Screen';
 import { ORDER_URL, hasOtherScript, lettersOf, nameInCoptic, soundNotes, type NameEntry } from '@/lib/names';
 import { canShareCard, canShareFiles, prepareShareCard, shareNameCard, type BySound, type ShareOutcome } from '@/lib/shareCard';
-import { colors } from '@/lib/theme';
+import { colors, fonts } from '@/lib/theme';
 
 // In development the list's unchecked spellings show too, marked as unchecked,
 // so they can be looked at before they are checked against the church's texts. The
@@ -68,7 +67,7 @@ export default function NamesScreen() {
 
   return (
     <Screen title="Names">
-      <Card title="Your name" entering={FadeInDown.duration(400)}>
+      <Card title="Your name">
         <TextInput
           style={s.input}
           value={input}
@@ -95,7 +94,7 @@ export default function NamesScreen() {
       </Card>
 
       {parts.length > 0 && (
-        <Card entering={FadeInDown.duration(300)}>
+        <Card>
           <Text style={s.coptic} selectable accessibilityLabel={`${latin} in Coptic letters`}>
             {coptic}
           </Text>
@@ -114,7 +113,7 @@ export default function NamesScreen() {
               if (p.entry.checked && p.entry.basis === 'greek') {
                 return (
                   <View key={i} style={[s.badge, s.badgeGreek]}>
-                    <Text style={[s.badgeText, { color: colors.accent }]}>
+                    <Text style={[s.badgeText, { color: colors.blue }]}>
                       {who}From the Greek · {p.entry.for}
                     </Text>
                   </View>
@@ -122,7 +121,7 @@ export default function NamesScreen() {
               }
               return p.entry.checked ? (
                 <View key={i} style={[s.badge, s.badgeChurch]}>
-                  <Text style={[s.badgeText, { color: colors.greenSoft }]}>
+                  <Text style={[s.badgeText, { color: colors.green }]}>
                     ✓ {who}Church spelling · {p.entry.for}
                   </Text>
                 </View>
@@ -165,7 +164,7 @@ export default function NamesScreen() {
                   disabled={shareState === 'working'}
                   style={s.shareButton}
                   accessibilityLabel={shareLabel}>
-                  <Icon name="share" size={16} color={colors.bg} />
+                  <Icon name="share" size={16} color={colors.onGold} />
                   <Text style={s.shareLabel}>{shareLabel}</Text>
                 </PressableScale>
               )}
@@ -186,7 +185,7 @@ export default function NamesScreen() {
         </Card>
       )}
 
-      <Card title="About these spellings" entering={FadeInDown.duration(400).delay(80)}>
+      <Card title="About these spellings">
         <Text style={s.about}>
           A saint’s or Bible name is written the way the church’s own books spell it: the Midnight Psalmody’s
           Commemoration of the Saints and the Coptic New Testament. A few names no church text spells follow their Greek
@@ -202,31 +201,31 @@ const s = StyleSheet.create({
   input: { width: '100%', backgroundColor: colors.inputBg, color: colors.text, paddingHorizontal: 14, paddingVertical: 12, borderRadius: 12, borderWidth: 1, borderColor: colors.inputBorder, fontSize: 18 },
   hint: { fontSize: 12.5, color: colors.amber, marginTop: 10, lineHeight: 18 },
   examples: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginTop: 12 },
-  chip: { paddingVertical: 5, paddingHorizontal: 12, borderRadius: 999, backgroundColor: colors.card, borderWidth: 1, borderColor: colors.cardBorder },
-  chipLabel: { fontSize: 12, fontWeight: '600', color: colors.textMid },
+  chip: { paddingVertical: 6, paddingHorizontal: 13, borderRadius: 999, borderWidth: 1, borderColor: colors.inputBorder },
+  chipLabel: { fontSize: 12.5, fontWeight: '600', color: colors.textMid },
 
-  coptic: { fontSize: 64, lineHeight: 84, color: colors.text, textAlign: 'center', width: '100%' },
-  latin: { fontSize: 15, fontWeight: '700', letterSpacing: 6, color: colors.textSoft, textAlign: 'center', width: '100%', marginTop: 2, marginBottom: 14 },
+  coptic: { fontFamily: fonts.coptic, fontSize: 64, lineHeight: 84, color: colors.text, textAlign: 'center', width: '100%' },
+  latin: { fontFamily: fonts.title, fontSize: 16, fontWeight: '700', letterSpacing: 6, color: colors.gold, textAlign: 'center', width: '100%', marginTop: 2, marginBottom: 16 },
 
-  badges: { alignItems: 'center', gap: 6, marginBottom: 16, width: '100%' },
+  badges: { alignItems: 'center', gap: 6, marginBottom: 18, width: '100%' },
   badge: { borderRadius: 999, paddingVertical: 6, paddingHorizontal: 12, borderWidth: 1 },
-  badgeChurch: { backgroundColor: colors.green + '1f', borderColor: colors.green + '55' },
-  badgeSound: { backgroundColor: colors.amber + '1a', borderColor: colors.amber + '55' },
-  badgeGreek: { backgroundColor: colors.accent + '1a', borderColor: colors.accent + '55' },
+  badgeChurch: { backgroundColor: 'rgba(143, 214, 168, 0.10)', borderColor: 'rgba(143, 214, 168, 0.40)' },
+  badgeSound: { backgroundColor: 'rgba(242, 182, 90, 0.10)', borderColor: 'rgba(242, 182, 90, 0.40)' },
+  badgeGreek: { backgroundColor: 'rgba(183, 196, 255, 0.10)', borderColor: 'rgba(183, 196, 255, 0.40)' },
   badgeText: { fontSize: 12.5, fontWeight: '600', textAlign: 'center' },
 
-  subLabel: { fontSize: 11, fontWeight: '700', color: colors.textDim, textTransform: 'uppercase', letterSpacing: 1.5, marginBottom: 8, textAlign: 'center', width: '100%' },
+  subLabel: { fontSize: 11, fontWeight: '700', color: colors.gold, textTransform: 'uppercase', letterSpacing: 2.4, marginBottom: 10, textAlign: 'center', width: '100%' },
   letters: { flexDirection: 'row', flexWrap: 'wrap', gap: 6, justifyContent: 'center', width: '100%' },
-  letter: { minWidth: 44, alignItems: 'center', paddingVertical: 6, paddingHorizontal: 4, borderRadius: 12, backgroundColor: colors.card, borderWidth: 1, borderColor: colors.cardBorder },
-  letterGlyph: { fontSize: 22, color: colors.text },
+  letter: { minWidth: 46, alignItems: 'center', paddingVertical: 7, paddingHorizontal: 4, borderRadius: 12, backgroundColor: colors.inputBg, borderWidth: 1, borderColor: colors.cardBorder },
+  letterGlyph: { fontFamily: fonts.coptic, fontSize: 23, color: colors.text },
   letterName: { fontSize: 10, color: colors.textDim, marginTop: 1 },
 
   note: { fontSize: 12.5, color: colors.textMid, textAlign: 'center', marginTop: 12, lineHeight: 18, width: '100%' },
   source: { fontSize: 11, color: colors.textDim, textAlign: 'center', marginTop: 8, width: '100%' },
 
-  actions: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'center', gap: 14, marginTop: 18, width: '100%' },
-  shareButton: { flexDirection: 'row', alignItems: 'center', gap: 8, paddingVertical: 12, paddingHorizontal: 20, borderRadius: 999, backgroundColor: colors.accent },
-  shareLabel: { fontSize: 15, fontWeight: '700', color: colors.bg },
+  actions: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'center', gap: 14, marginTop: 20, width: '100%' },
+  shareButton: { flexDirection: 'row', alignItems: 'center', gap: 8, paddingVertical: 12, paddingHorizontal: 22, borderRadius: 999, backgroundColor: colors.gold },
+  shareLabel: { fontSize: 15, fontWeight: '700', color: colors.onGold },
   orderLink: { paddingVertical: 8, paddingHorizontal: 4 },
   orderLabel: { fontSize: 13, fontWeight: '600', color: colors.textMid, textDecorationLine: 'underline' },
 

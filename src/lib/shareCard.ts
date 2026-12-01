@@ -1,15 +1,17 @@
 // The "My name in Coptic" card (1080×1920, for Stories), drawn on a canvas
 // and handed to the system share sheet. Web only: the app ships as a PWA.
 //
-// Its fonts and the cross are loaded on demand from public/, so the app's
-// first load never pays for them. `prepareShareCard` starts that early (the
-// screen calls it as soon as a name is typed or picked): Safari only lets
-// navigator.share run shortly after the tap, so by the time someone presses
-// Share there must be nothing left to download.
+// Its fonts are the app's own (+html.tsx declares and preloads them under the
+// same URLs, so they are usually cached already); the cross loads on demand
+// from public/. `prepareShareCard` makes sure of both early (the screen calls
+// it as soon as a name is typed or picked): Safari only lets navigator.share
+// run shortly after the tap, so by the time someone presses Share there must
+// be nothing left to download.
 //
 // The service worker serves these files cache-first under their URL, so
 // replacing one of them means bumping ASSET_VERSION, or returning visitors
 // keep the old file.
+import { ASSET_VERSION } from '@/lib/assets';
 
 const W = 1080;
 const H = 1920;
@@ -18,7 +20,6 @@ const SAFE = W - 140;
 const NIGHT = '#1B2547';
 const GOLD = '#D4A24C';
 const IVORY = '#F3ECE0';
-const ASSET_VERSION = '1';
 
 export const APP_URL = 'https://coptic-transliterator-app.web.app/names';
 const APP_LABEL = 'COPTIC-TRANSLITERATOR-APP.WEB.APP/NAMES';

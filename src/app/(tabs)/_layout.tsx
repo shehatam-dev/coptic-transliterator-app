@@ -1,10 +1,9 @@
-import { BlurView } from 'expo-blur';
 import { Tabs } from 'expo-router';
-import { ColorValue, StyleSheet } from 'react-native';
+import { ColorValue } from 'react-native';
 
 import { Icon, type IconName } from '@/components/Icon';
 import { listReviewed } from '@/lib/names';
-import { colors, theme } from '@/lib/theme';
+import { colors } from '@/lib/theme';
 
 // The Names tab stays out of the published app unless its name list is fully
 // reviewed (a test pins that it is; dev builds always show it).
@@ -25,17 +24,14 @@ export default function TabsLayout() {
     <Tabs
       screenOptions={{
         headerShown: false,
-        // Frosted glass bar: translucent tint over a BlurView background.
-        tabBarStyle: { backgroundColor: 'rgba(19,28,51,0.75)', borderTopColor: theme.glass.border },
-        tabBarBackground: () => (
-          <BlurView intensity={theme.glass.blurIntensity} tint="dark" style={StyleSheet.absoluteFill} />
-        ),
+        // A solid deep-navy bar under a gold hairline (no blur: see Screen.tsx).
+        tabBarStyle: { backgroundColor: colors.tabBar, borderTopColor: colors.goldLine },
         // The tab item is a fixed-height flex column (icon + label). Icon + label
         // + padding just exceed it, so the label (flex-shrink:1) collapses below
         // its line box and overflow:hidden clips the glyph bottoms — visible on
         // iOS Safari (standalone PWA). flexShrink:0 keeps the full line box.
         tabBarLabelStyle: { fontSize: 11, lineHeight: 14, flexShrink: 0 },
-        tabBarActiveTintColor: colors.accent,
+        tabBarActiveTintColor: colors.gold,
         tabBarInactiveTintColor: colors.textDim,
       }}>
       <Tabs.Screen name="index" options={{ title: 'Transliterate', tabBarIcon: icon('type') }} />
