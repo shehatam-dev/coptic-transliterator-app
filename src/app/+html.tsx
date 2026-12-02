@@ -5,6 +5,7 @@ import { ScrollViewStyleReset } from 'expo-router/html';
 import { type PropsWithChildren } from 'react';
 
 import { ASSET_VERSION } from '@/lib/assets';
+import { SITE_URL } from '@/lib/site';
 import { colors } from '@/lib/theme';
 
 // Nayrouz Studio's faces (public/fonts, OFL, subset WOFF2): Cinzel for titles,
@@ -57,7 +58,16 @@ export default function Root({ children }: PropsWithChildren) {
         <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
         <meta name="apple-mobile-web-app-title" content="Coptic" />
         <meta name="theme-color" content={colors.bg} />
-        {/* The page description is set in _layout.tsx (Head), so a Library page's own replaces it. */}
+        {/* The title, description, og:title/description/url and canonical are each
+            page's own (PageMeta). These are the same on every page: the card a
+            shared link shows (public/share/og.png, scripts/make-icons.py). */}
+        <meta property="og:type" content="website" />
+        <meta property="og:site_name" content="Nayrouz Studio" />
+        <meta property="og:image" content={`${SITE_URL}/share/og.png${v}`} />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta property="og:image:alt" content="Coptic Transliterator by Nayrouz Studio: the Coptic words Shere ne Maria with their reading in English letters beneath, next to a gold Coptic cross." />
+        <meta name="twitter:card" content="summary_large_image" />
         {/* Served from public/ (copied into dist by expo export). The
             apple-touch-icon is what gives the iOS home-screen shortcut a real
             icon instead of a page screenshot. The ?v= here and in manifest.json

@@ -3,6 +3,7 @@ import { useMemo, useState } from 'react';
 import { Platform, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 
 import { Icon } from '@/components/Icon';
+import { PageMeta } from '@/components/PageMeta';
 import { PressableScale } from '@/components/PressableScale';
 import { Card, Screen } from '@/components/Screen';
 import { ORDER_URL, hasOtherScript, lettersOf, nameInCoptic, soundNotes, type NameEntry } from '@/lib/names';
@@ -67,6 +68,11 @@ export default function NamesScreen() {
 
   return (
     <Screen title="Names">
+      <PageMeta
+        title="Your name in Coptic letters · Coptic Transliterator"
+        description="Type a name and see it written in Coptic letters, with the names on the church’s list spelled as church texts write them. Share it as a card. Free, no account."
+        path="/names"
+      />
       <Card title="Your name">
         <TextInput
           style={s.input}

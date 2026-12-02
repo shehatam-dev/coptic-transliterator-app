@@ -4,9 +4,11 @@ import { ActivityIndicator, Platform, StyleSheet, Text, TextInput, View } from '
 import { aiTransliterate } from '@/lib/ai';
 import { Icon } from '@/components/Icon';
 import { Interlinear } from '@/components/Interlinear';
+import { PageMeta } from '@/components/PageMeta';
 import { PressableScale } from '@/components/PressableScale';
 import { Card, Screen } from '@/components/Screen';
 import { ALPHABET } from '@/lib/alphabet';
+import { APP_DESCRIPTION, APP_TITLE } from '@/lib/site';
 import { translitWithWarnings } from '@/lib/translit';
 import { CARD_MAX, colors, fonts } from '@/lib/theme';
 
@@ -61,6 +63,7 @@ export default function TransliterateScreen() {
 
   return (
     <Screen title="Transliterate">
+      <PageMeta title={APP_TITLE} description={APP_DESCRIPTION} path="/" />
       <Card title="Coptic text">
         <TextInput
           style={s.input}

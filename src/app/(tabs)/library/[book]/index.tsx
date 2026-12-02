@@ -1,12 +1,11 @@
 import { useLocalSearchParams } from 'expo-router';
-import Head from 'expo-router/head';
 import { StyleSheet, Text } from 'react-native';
 
 import { LinkRow } from '@/components/LinkRow';
+import { PageMeta } from '@/components/PageMeta';
 import { Card, Screen } from '@/components/Screen';
 import { SourceCredit } from '@/components/SourceCredit';
 import { BOOKS, copticVerseCount, findBook, SEASON_LABEL } from '@/lib/coptish';
-import { SITE_URL } from '@/lib/site';
 import { colors, fonts } from '@/lib/theme';
 
 export function generateStaticParams(): { book: string }[] {
@@ -29,14 +28,11 @@ export default function BookScreen() {
   const name = book.group ? `${book.title} (${book.group})` : book.title;
   return (
     <Screen title={book.title} back={back}>
-      <Head>
-        <title>{`${name} in Coptic, with transliteration · Coptic Transliterator`}</title>
-        <meta
-          name="description"
-          content={`The ${name} in Coptic, with an English-letter reading under each word and the English translation. Free, no account, works offline.`}
-        />
-        <link rel="canonical" href={`${SITE_URL}/library/${book.slug}`} />
-      </Head>
+      <PageMeta
+        title={`${name} in Coptic, with transliteration · Coptic Transliterator`}
+        description={`The ${name} in Coptic, with an English-letter reading under each word and the English translation. Free, no account, works offline.`}
+        path={`/library/${book.slug}`}
+      />
       {book.subtitle || book.group ? <Text style={s.lede}>{book.subtitle ?? book.group}</Text> : null}
       <Card>
         {book.parts.map((p, i) => {

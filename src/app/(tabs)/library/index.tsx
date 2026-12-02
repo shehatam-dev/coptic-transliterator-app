@@ -1,15 +1,14 @@
 import { useLocalSearchParams, useNavigation } from 'expo-router';
-import Head from 'expo-router/head';
 import { Fragment, useEffect } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 
 import { Interlinear } from '@/components/Interlinear';
 import { LinkRow } from '@/components/LinkRow';
+import { PageMeta } from '@/components/PageMeta';
 import { Card, Screen } from '@/components/Screen';
 import { SourceCredit } from '@/components/SourceCredit';
 import { BOOKS } from '@/lib/coptish';
 import { LIBRARY } from '@/lib/library';
-import { SITE_URL } from '@/lib/site';
 import { translit } from '@/lib/translit';
 import { colors, fonts } from '@/lib/theme';
 
@@ -26,14 +25,11 @@ export default function LibraryScreen() {
 
   return (
     <Screen title="Text Library">
-      <Head>
-        <title>Coptic hymns with transliteration · Coptic Transliterator</title>
-        <meta
-          name="description"
-          content="The Midnight Praises (Tasbeha), the Doxologies and the Liturgy of St. Basil in Coptic, with an English-letter reading under every word and the English translation. Free, no account, works offline."
-        />
-        <link rel="canonical" href={`${SITE_URL}/library`} />
-      </Head>
+      <PageMeta
+        title="Coptic hymns with transliteration · Coptic Transliterator"
+        description="The Midnight Praises (Tasbeha), the Doxologies and the Liturgy of St. Basil in Coptic, with an English-letter reading under every word and the English translation. Free, no account, works offline."
+        path="/library"
+      />
       <Card title="The books">
         {BOOKS.map((b, i) => {
           const groupStarts = b.group && b.group !== BOOKS[i - 1]?.group;

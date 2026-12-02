@@ -1,5 +1,6 @@
 import { StyleSheet, Text, View } from 'react-native';
 
+import { PageMeta } from '@/components/PageMeta';
 import { Card, Screen } from '@/components/Screen';
 import { ALPHABET, JINKIM } from '@/lib/alphabet';
 import { NOMINA_SACRA, translit } from '@/lib/translit';
@@ -36,6 +37,11 @@ function printed(key: string) {
 export default function GuideScreen() {
   return (
     <Screen title="Pronunciation Guide">
+      <PageMeta
+        title="Coptic pronunciation guide · Coptic Transliterator"
+        description="How each Coptic letter is read in Greco-Bohairic, as in Coptic Orthodox services, with the letters that change with context. Free, no account, works offline."
+        path="/guide"
+      />
       <Card title="Letter by letter">
         <Text style={s.caption}>
           Greco-Bohairic pronunciation as used in Coptic Orthodox services. Context-sensitive

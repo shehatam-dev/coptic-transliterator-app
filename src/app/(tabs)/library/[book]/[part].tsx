@@ -1,14 +1,13 @@
 import { useLocalSearchParams } from 'expo-router';
-import Head from 'expo-router/head';
 import { useMemo } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 
 import { Interlinear } from '@/components/Interlinear';
 import { LinkRow } from '@/components/LinkRow';
+import { PageMeta } from '@/components/PageMeta';
 import { Card, Screen } from '@/components/Screen';
 import { SourceCredit } from '@/components/SourceCredit';
 import { BOOKS, copticVerseCount, findBook, findPart, neighbours, SEASON_LABEL, type Section, sectionHeading } from '@/lib/coptish';
-import { SITE_URL } from '@/lib/site';
 import { translit } from '@/lib/translit';
 import { CARD_MAX, colors, fonts } from '@/lib/theme';
 
@@ -38,18 +37,15 @@ export default function PartScreen() {
   const partHref = (slug: string) => ({ pathname: '/library/[book]/[part]', params: { book: book.slug, part: slug } }) as const;
   return (
     <Screen title={part.title} back={{ label: book.title, href: bookHref }}>
-      <Head>
-        <title>{hasCoptic ? `${part.title} in Coptic, with transliteration · ${book.title}` : `${part.title} · ${book.title}`}</title>
-        <meta
-          name="description"
-          content={
-            hasCoptic
-              ? `${part.title} (${book.group ?? book.title}): the Coptic text with an English-letter reading under every word, and the English translation. Free, no account, works offline.`
-              : `${part.title} (${book.group ?? book.title}), in English, in its place in the service. Free, no account, works offline.`
-          }
-        />
-        <link rel="canonical" href={`${SITE_URL}/library/${book.slug}/${part.slug}`} />
-      </Head>
+      <PageMeta
+        title={hasCoptic ? `${part.title} in Coptic, with transliteration · ${book.title}` : `${part.title} · ${book.title}`}
+        description={
+          hasCoptic
+            ? `${part.title} (${book.group ?? book.title}): the Coptic text with an English-letter reading under every word, and the English translation. Free, no account, works offline.`
+            : `${part.title} (${book.group ?? book.title}), in English, in its place in the service. Free, no account, works offline.`
+        }
+        path={`/library/${book.slug}/${part.slug}`}
+      />
       {part.season ? <Text style={s.season}>{SEASON_LABEL[part.season]}</Text> : null}
       {part.sections.map((sec, i) => (
         <SectionView key={i} section={sec} />

@@ -28,7 +28,8 @@ jobs:
         with:
           node-version-file: .nvmrc
       - run: npm install
-      - run: npx expo export --platform web
+      # The export, then dist/sitemap.xml from the pages it made (fails if a hymn has no page).
+      - run: npm run build:web
       - name: Write service account credentials
         env:
           FIREBASE_SECRET: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
