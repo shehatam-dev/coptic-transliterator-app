@@ -60,9 +60,10 @@ export default function Root({ children }: PropsWithChildren) {
         {/* The page description is set in _layout.tsx (Head), so a Library page's own replaces it. */}
         {/* Served from public/ (copied into dist by expo export). The
             apple-touch-icon is what gives the iOS home-screen shortcut a real
-            icon instead of a page screenshot. */}
+            icon instead of a page screenshot. The ?v= here and in manifest.json
+            is bumped whenever scripts/make-icons.py replaces the icons. */}
         <link rel="manifest" href="/manifest.json" />
-        <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+        <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2" />
         <link rel="preload" href={`/fonts/Cinzel.woff2${v}`} as="font" type="font/woff2" crossOrigin="anonymous" />
         <link rel="preload" href={`/fonts/NotoSansCoptic.woff2${v}`} as="font" type="font/woff2" crossOrigin="anonymous" />
         <style dangerouslySetInnerHTML={{ __html: FONT_FACES }} />
