@@ -32,7 +32,7 @@ const paths = files
   .sort();
 
 const library = JSON.parse(readFileSync(join(APP, 'texts/coptish/library.json'), 'utf8'));
-const expected = ['/', '/library', ...library.books.flatMap((b) => [`/library/${b.slug}`, ...b.parts.map((p) => `/library/${b.slug}/${p.slug}`)])];
+const expected = ['/', '/calendar', '/library', ...library.books.flatMap((b) => [`/library/${b.slug}`, ...b.parts.map((p) => `/library/${b.slug}/${p.slug}`)])];
 const missing = expected.filter((p) => !paths.includes(p));
 if (missing.length) {
   console.error(`sitemap: no page for ${missing.length} address(es), e.g. ${missing.slice(0, 5).join(', ')}`);

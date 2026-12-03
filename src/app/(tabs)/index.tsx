@@ -7,6 +7,7 @@ import { Interlinear } from '@/components/Interlinear';
 import { PageMeta } from '@/components/PageMeta';
 import { PressableScale } from '@/components/PressableScale';
 import { Card, Screen } from '@/components/Screen';
+import { SeasonLine } from '@/components/SeasonLine';
 import { ALPHABET } from '@/lib/alphabet';
 import { APP_DESCRIPTION, APP_TITLE } from '@/lib/site';
 import { translitWithWarnings } from '@/lib/translit';
@@ -64,6 +65,7 @@ export default function TransliterateScreen() {
   return (
     <Screen title="Transliterate">
       <PageMeta title={APP_TITLE} description={APP_DESCRIPTION} path="/" />
+      <SeasonLine />
       <Card title="Coptic text">
         <TextInput
           style={s.input}

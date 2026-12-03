@@ -98,10 +98,15 @@ export function Screen({
   );
 }
 
-export function Card({ title, children }: { title?: string; children: ReactNode }) {
+// A card title that is a section heading (an <h2> on the web, under the screen's title), for screens where a
+// screen-reader user jumps between sections (the Calendar's months). React Native's types don't list aria-level,
+// which react-native-web reads, hence the spread.
+const H2 = { role: 'heading', 'aria-level': 2 } as Record<string, unknown>;
+
+export function Card({ title, heading, children }: { title?: string; heading?: boolean; children: ReactNode }) {
   return (
     <View style={s.card}>
-      {title ? <Text style={s.sectionHeader}>{title}</Text> : null}
+      {title ? <Text style={s.sectionHeader} {...(heading ? H2 : {})}>{title}</Text> : null}
       {children}
     </View>
   );

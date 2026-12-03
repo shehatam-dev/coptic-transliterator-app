@@ -30,13 +30,18 @@ export default function TabsLayout() {
         // + padding just exceed it, so the label (flex-shrink:1) collapses below
         // its line box and overflow:hidden clips the glyph bottoms — visible on
         // iOS Safari (standalone PWA). flexShrink:0 keeps the full line box.
-        tabBarLabelStyle: { fontSize: 11, lineHeight: 14, flexShrink: 0 },
+        //
+        // Five tabs: "Transliterate" needs ~65px, and a 360px phone gives each tab 72, but the tab button pads
+        // itself 5px a side and the label's max-width is the rest (62), which clipped it to "Translitera…".
+        // maxWidth 120% lets the centred label run into that padding: it fits down to a 330px screen.
+        tabBarLabelStyle: { fontSize: 10.5, lineHeight: 14, flexShrink: 0, maxWidth: '120%' },
         tabBarActiveTintColor: colors.gold,
         tabBarInactiveTintColor: colors.textDim,
       }}>
       <Tabs.Screen name="index" options={{ title: 'Transliterate', tabBarIcon: icon('type') }} />
       <Tabs.Screen name="names" options={{ title: 'Names', tabBarIcon: icon('user'), href: SHOW_NAMES ? undefined : null }} />
       <Tabs.Screen name="library" options={{ title: 'Library', tabBarIcon: icon('book-open') }} />
+      <Tabs.Screen name="calendar" options={{ title: 'Calendar', tabBarIcon: icon('calendar') }} />
       <Tabs.Screen name="guide" options={{ title: 'Guide', tabBarIcon: icon('volume-2') }} />
     </Tabs>
   );
