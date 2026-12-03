@@ -1,6 +1,7 @@
 // Shared screen chrome in Nayrouz Studio's look: the navy backdrop, the
 // cross-and-wordmark header, a Cinzel title over a short gold rule, flat
-// cards, and the studio's credit at the foot (as the captions' resting card).
+// cards, and the studio's credit at the foot (as the captions' resting card),
+// which links to the studio's home page.
 //
 // Nothing here animates in. On the web a reanimated `entering` writes
 // `visibility:hidden` into the prerendered HTML, and only the CSS animation's
@@ -17,6 +18,9 @@ import Svg, { Defs, RadialGradient, Rect, Stop } from 'react-native-svg';
 import { Cross } from '@/components/Cross';
 import { Icon } from '@/components/Icon';
 import { CARD_MAX, colors, fonts } from '@/lib/theme';
+
+/** The studio's home (nayrouz-studio-site): the shop, this app and the Church's calendar. Never the shop itself. */
+const STUDIO_URL = 'https://nayrouzstudio.com/';
 
 /** The navy of the captions screen: lighter at the top centre, deepening to the foot. */
 function Backdrop() {
@@ -82,7 +86,12 @@ export function Screen({
         {children}
         <View style={s.credit}>
           <Cross size={16} color={colors.textDim} strokeWidth={8} />
-          <Text style={s.creditText}>NAYROUZ STUDIO</Text>
+          {/* A plain Link, not asChild: only Link's own anchor carries target/rel on the web (asChild hands them
+              to the child, which drops them), and a new tab keeps the installed app where it was. */}
+          <Link href={STUDIO_URL} target="_blank" rel="noopener" style={s.creditText}
+            accessibilityLabel="Nayrouz Studio, opens nayrouzstudio.com">
+            NAYROUZ STUDIO
+          </Link>
         </View>
       </ScrollView>
     </View>
@@ -118,6 +127,7 @@ const s = StyleSheet.create({
   card: { width: '100%', maxWidth: CARD_MAX, borderRadius: 18, borderWidth: 1, borderColor: colors.cardBorder, backgroundColor: colors.card, padding: 20, marginBottom: 18 },
   sectionHeader: { fontSize: 11, fontWeight: '700', color: colors.gold, textTransform: 'uppercase', letterSpacing: 2.4, marginBottom: 12 },
 
-  credit: { flexDirection: 'row', alignItems: 'center', gap: 8, marginTop: 14, opacity: 0.85 },
-  creditText: { fontFamily: fonts.title, color: colors.textDim, fontSize: 11, fontWeight: '700', letterSpacing: 3 },
+  credit: { flexDirection: 'row', alignItems: 'center', gap: 8, marginTop: 2, opacity: 0.85 },
+  // The vertical padding makes the small line a 44pt-tall tap target.
+  creditText: { fontFamily: fonts.title, color: colors.textDim, fontSize: 11, fontWeight: '700', letterSpacing: 3, paddingVertical: 15 },
 });
