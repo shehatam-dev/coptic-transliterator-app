@@ -1,7 +1,7 @@
 // Shared screen chrome in Nayrouz Studio's look: the navy backdrop, the
 // cross-and-wordmark header, a Cinzel title over a short gold rule, flat
 // cards, and the studio's credit at the foot (as the captions' resting card),
-// which links to the studio's home page.
+// with a link to the studio's home page under it.
 //
 // Nothing here animates in. On the web a reanimated `entering` writes
 // `visibility:hidden` into the prerendered HTML, and only the CSS animation's
@@ -85,12 +85,17 @@ export function Screen({
         </View>
         {children}
         <View style={s.credit}>
-          <Cross size={16} color={colors.textDim} strokeWidth={8} />
-          {/* A plain Link, not asChild: only Link's own anchor carries target/rel on the web (asChild hands them
+          <View style={s.creditMark}>
+            <Cross size={16} color={colors.textDim} strokeWidth={8} />
+            <Text style={s.creditText}>NAYROUZ STUDIO</Text>
+          </View>
+          {/* The sign-off is a quiet mark; the address under it is the link, gold and underlined like the app's
+              other links, because grey capitals alone never read as something to tap (there's no hover on a phone).
+              A plain Link, not asChild: only Link's own anchor carries target/rel on the web (asChild hands them
               to the child, which drops them), and a new tab keeps the installed app where it was. */}
-          <Link href={STUDIO_URL} target="_blank" rel="noopener" style={s.creditText}
-            accessibilityLabel="Nayrouz Studio, opens nayrouzstudio.com">
-            NAYROUZ STUDIO
+          <Link href={STUDIO_URL} target="_blank" rel="noopener" style={s.creditLink}
+            accessibilityLabel="nayrouzstudio.com, Nayrouz Studio's website, opens in a new tab">
+            nayrouzstudio.com
           </Link>
         </View>
       </ScrollView>
@@ -132,7 +137,9 @@ const s = StyleSheet.create({
   card: { width: '100%', maxWidth: CARD_MAX, borderRadius: 18, borderWidth: 1, borderColor: colors.cardBorder, backgroundColor: colors.card, padding: 20, marginBottom: 18 },
   sectionHeader: { fontSize: 11, fontWeight: '700', color: colors.gold, textTransform: 'uppercase', letterSpacing: 2.4, marginBottom: 12 },
 
-  credit: { flexDirection: 'row', alignItems: 'center', gap: 8, marginTop: 2, opacity: 0.85 },
-  // The vertical padding makes the small line a 44pt-tall tap target.
-  creditText: { fontFamily: fonts.title, color: colors.textDim, fontSize: 11, fontWeight: '700', letterSpacing: 3, paddingVertical: 15 },
+  credit: { alignItems: 'center', marginTop: 16 },
+  creditMark: { flexDirection: 'row', alignItems: 'center', gap: 8, opacity: 0.85 },
+  creditText: { fontFamily: fonts.title, color: colors.textDim, fontSize: 11, fontWeight: '700', letterSpacing: 3 },
+  // The vertical padding makes the line a 44pt-tall tap target.
+  creditLink: { color: colors.gold, fontSize: 13.5, fontWeight: '600', textDecorationLine: 'underline', paddingVertical: 14, paddingHorizontal: 8 },
 });
