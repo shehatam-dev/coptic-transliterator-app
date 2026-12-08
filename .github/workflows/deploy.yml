@@ -10,6 +10,7 @@ on:
       - '.github/**'
       - '.claude/**'
       - 'CLAUDE.md'
+      - 'docs/**'
   workflow_dispatch:
 
 # Read-only, and no credentials left in the checkout: the job runs `npm install`, so a compromised package must
