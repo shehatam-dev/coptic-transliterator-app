@@ -14,6 +14,6 @@ If any fail: summarize what failed, propose the fix, and **stop here** — don't
 ## 2. Review — only if all three pass
 Review the working diff as a fresh reviewer who did NOT write it:
 - `git status --short` for new/untracked files; `git diff` and `git diff --staged` for the changes.
-- Look for: correctness and edge cases the tests miss; anything that breaks a rule documented in CLAUDE.md (render purity, byte-identical shared files, per-filer tax invariants, offline-first, engine parity — whichever apply to this repo); accidental scope — debug logging, stray files, committed secrets.
+- Look for: correctness and edge cases the tests miss; anything that breaks a rule documented in CLAUDE.md or, where the repo has one, the matching `docs/decisions/` file (render purity, byte-identical shared files, per-filer tax invariants, offline-first, engine parity — whichever apply to this repo); accidental scope — debug logging, stray files, committed secrets.
 
 Report findings ranked most-serious first; if the diff is clean, say so in one line. For a deeper, independent multi-agent pass, run `/code-review`.

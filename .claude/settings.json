@@ -15,7 +15,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "f=$(jq -r '.tool_input.file_path // empty'); case \"$f\" in */src/components/GlassCard.tsx|*/src/components/AppBackground.tsx|*/src/components/PressableScale.tsx|*/src/components/AnimatedNumber.tsx) printf '{\"hookSpecificOutput\":{\"hookEventName\":\"PostToolUse\",\"additionalContext\":\"%s\"}}' \"Edited a shared Lumen component: PressableScale/AnimatedNumber are byte-identical across all four Expo apps; GlassCard/AppBackground across marketplace-selling and coptic-transliterator-app only (net-worth-tracker and llc-tax-tracker dropped them for the flat Ledger look). Run ~/dev_personal/bin/sync-lumen.sh --check, then --from <this-app>, and commit the change in every app that carries it.\";; */src/lib/tax-core.ts) printf '{\"hookSpecificOutput\":{\"hookEventName\":\"PostToolUse\",\"additionalContext\":\"%s\"}}' \"Edited src/lib/tax-core.ts: it is byte-identical across marketplace-selling and llc-tax-tracker. Run ~/dev_personal/bin/sync-tax-core.sh --check, then --from <this-app>, and commit in both tax apps.\";; esac"
+            "command": "h=\"$HOME/dev_personal/bin/claude-shared-file-hook.sh\"; [ -x \"$h\" ] && exec \"$h\"; exit 0"
           }
         ]
       }
