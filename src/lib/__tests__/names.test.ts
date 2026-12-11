@@ -172,7 +172,7 @@ describe('soundSpell', () => {
     ['Hany', 'hani'],
     ['Emily', 'emili'],
     ['Nader', 'nader'],
-    ['Sophia', 'sophia'],
+    ['Sophia', 'sofia'],
     ['Christina', 'khristina'],
     ['Ethan', 'ethan'],
     ['Khalil', 'khalil'],

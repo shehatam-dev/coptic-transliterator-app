@@ -16,7 +16,7 @@
 
 ## The engine
 
-[`src/lib/translit.ts`](src/lib/translit.ts) is a line-for-line TypeScript port of the canonical Python engine `coptictranslit` v2.1.0, kept here at [`scripts/reference/coptictranslit.py`](scripts/reference/coptictranslit.py) (v2.0.0 is on [PyPI](https://pypi.org/project/coptictranslit/)). v2.1.0 reads the abbreviations of the liturgical books in full: the overlined holy names (Ⲡⲭ̅ⲥ̅ → pikhristos, ⲡⲉⲛⲟ̅ⲥ̅ → penchois, ⲉ̅ⲑ̅ⲩ̅ → ethouab), Ⲫϯ (ephnouti), and overlined numerals (ⲣ̅ⲛ̅ → 150). The two are pinned **byte-identical** by a golden parity suite: [`scripts/gen-golden.py`](scripts/gen-golden.py) runs the Python engine over the text library + edge cases and the vitest suite replays the results against the TS port. Rule changes must land in both engines together.
+[`src/lib/translit.ts`](src/lib/translit.ts) is a line-for-line TypeScript port of the canonical Python engine `coptictranslit` v3.0.0, kept here at [`scripts/reference/coptictranslit.py`](scripts/reference/coptictranslit.py) (v2.0.0 is on [PyPI](https://pypi.org/project/coptictranslit/)). Since v3.0.0 it reads Coptic as the Coptic Orthodox Church does, rule by rule in [`docs/pronunciation.md`](docs/pronunciation.md), and it reads the abbreviations of the liturgical books in full: the overlined holy names (Ⲡⲭ̅ⲥ̅ → pikhristos, ⲡⲉⲛⲟ̅ⲥ̅ → penchois, ⲉ̅ⲑ̅ⲩ̅ → ethouab), Ⲫϯ (efnouti), and overlined numerals (ⲣ̅ⲛ̅ → 150). The two are pinned **byte-identical** by a golden parity suite: [`scripts/gen-golden.py`](scripts/gen-golden.py) runs the Python engine over the text library + edge cases and the vitest suite replays the results against the TS port. Rule changes must land in both engines together.
 
 ## Development
 
@@ -31,7 +31,10 @@ Requires Node 24 (`.nvmrc`; direnv sets it up automatically in this workspace).
 
 ## Citation
 
-If you use the transliteration rules in research, please cite:
+The original tool (v1 and v2) is described in the paper below. Since v3.0.0 the rules follow the Greco-Bohairic
+pronunciation as the Southern US Diocese teaches it; the sources are in [docs/pronunciation.md](docs/pronunciation.md).
+
+To cite the original tool:
 
 > [Coptic Transliteration Tool](https://github.com/shehatam-dev/coptic-transliterator/blob/master/Coptic%20Transliteration%20Tool.pdf), May 2020, Michael Shehata, Montclair State University of New Jersey, U.S.
 

@@ -6,12 +6,12 @@
   },
   {
     "input": "ⲡⲁⲛⲧⲟⲕⲣⲁⲧⲱⲣ",
-    "result": "pandokrator",
+    "result": "pantokrator",
     "unmapped": ""
   },
   {
     "input": "ⲁⲙⲡⲉⲗⲟⲛ",
-    "result": "ambelon",
+    "result": "ampelon",
     "unmapped": ""
   },
   {
@@ -30,13 +30,63 @@
     "unmapped": ""
   },
   {
+    "input": "Ⲕⲩⲣⲓⲉ ⲉ̀ⲗⲉⲏ̀ⲥⲟⲛ Ⲑⲱⲕ ⲧⲉ ϯϫⲟⲙ ⲛⲉⲙ ⲡⲓⲱ̀ⲟⲩ ϣⲁ ⲉ̀ⲛⲉϩ ⲁ̀ⲙⲏⲛ ⲁⲙⲏⲛ ⲛⲁⲙⲏⲛ ⲁⲗⲗⲏⲗⲟⲩⲓⲁ ⲁ̀ⲗⲗⲏⲗⲟⲩⲓ̀ⲁ",
+    "result": "kyrie eleison thok te tigom nem pioou sha eneh amin amin namin alleluia alleluia",
+    "unmapped": ""
+  },
+  {
+    "input": "ⲧⲏⲣⲟⲩ ⲙ̀ⲙⲏⲓ ⲉ̀ϩ̀ⲣⲏⲓ ⲉⲧⲧⲁⲓⲏⲟⲩⲧ Ⲓⲏⲥⲟⲩⲥ Ⲅⲁⲃⲣⲓⲏⲗ ⲡⲓⲏ̀ⲓ ⲡ̀ⲏⲓ",
+    "result": "tirou emmi eehri ettaiout isous ghabriel pii epi",
+    "unmapped": ""
+  },
+  {
+    "input": "ⲙⲁⲣⲧⲩⲣⲟⲥ ⲩ̀ⲡⲉⲣ Ⲙⲱⲩ̀ⲥⲏⲥ ⲁⲩ̀ ⲉ̀ⲩⲭⲏ Ⲇⲁⲩⲓⲇ ⲉⲑⲟⲩⲁⲃ ⲟⲩⲟϩ ⲟⲩⲱ̀ⲟⲩ",
+    "result": "martyros yper moysis ay evshi david ethouab ouoh ouoou",
+    "unmapped": ""
+  },
+  {
+    "input": "ϫⲉ ⲥⲁϫⲓ ϫⲏⲕ ϫⲓ̀ ϫⲟⲙ ⲉ̀ϫⲱⲛ ⲟⲩϫⲁⲓ ⲧⲁϫⲣⲟ ϩⲗⲟϫ ⲁ̀ⲣⲉϫ̀ⲫⲟ",
+    "result": "je saji jik ji gom egon ougai tagro hlog areegfo",
+    "unmapped": ""
+  },
+  {
+    "input": "ⲭⲏⲙⲓ ⲭⲁ ⲁϥⲭⲁⲩ ⲛ̀ⲧⲉϥⲭⲁ ⲭⲁⲣⲱⲟⲩ ⲭⲁⲛⲁⲁⲛ ⲭⲁⲙⲏ ⲡⲓⲭⲱ ⲭⲱ̀ⲣⲁ ⲭⲱⲣⲓⲥ ⲭⲱⲗⲉⲙ ⲉⲧⲭⲏ ⲑⲏⲉ̀ⲧⲟⲩⲭⲏ ⲁⲣⲭⲏ ⲇⲓⲁⲇⲟⲭⲏ",
+    "result": "kimi ka afkav entefka karoou khanaan kami piko khora khoris kolem etki thietouki arshi diadoshi",
+    "unmapped": ""
+  },
+  {
+    "input": "ⲡⲓⲭ̀ⲣⲱⲙ ⲡⲓⲭ̀ⲗⲟⲙ ⲭ̀ⲣⲟϥ ⲭ̀ⲟⲩⲁⲃ ⲭ̀ⲛⲁⲭⲁ ⲃⲉⲭⲉ ⲉⲛⲭⲁⲓ ⲯⲩⲭⲏ ⲉ̀ⲧⲁⲯ̀ⲩⲭⲏ ⲉⲩⲭⲏ Ⲙⲓⲭⲁⲏⲗ ⲓⲥⲭⲩⲣⲟⲥ ⲭ̀ⲣⲓⲥⲧⲟⲥ",
+    "result": "piekrom pieklom ekrof ekouab eknaka veke enkai psyshi etaepsyshi evshi mikhail isshyros ekhristos",
+    "unmapped": ""
+  },
+  {
+    "input": "ⲉⲃⲟⲗ ⲫⲟⲃⲟⲩ ⲁⲃⲃⲁ ⲧⲱⲃϩ ⲉⲃϣⲓ ⲧⲉⲃⲧ ⲛⲟⲩⲃ ⲁⲃⲣⲁⲁⲙ ⲥⲁⲃⲃⲁⲧⲟⲛ ⲃⲓ̀",
+    "result": "evol fovou avva tovh evshi tevt noub abraam savvaton vi",
+    "unmapped": ""
+  },
+  {
+    "input": "ⲥⲁⲗⲡⲓⲅⲅⲟⲥ ⲁⲛⲁⲅⲕⲏ ⲥⲫⲓⲅⲝ ⲁⲅⲓⲟⲥ ⲅⲁⲣ ⲅ̀ⲣⲁⲫⲏ ⲁⲅⲓ̀",
+    "result": "salpingos ananki sfinx agios ghar eghrafi agi",
+    "unmapped": ""
+  },
+  {
+    "input": "ⲙⲁⲧⲁⲥⲑⲟ ⲡⲓⲥ̀ⲑⲟⲓ ⲙ̀ⲡⲉⲕⲙ̀ⲑⲟ ⲛ̀ⲧⲉ ϯϭⲣⲟⲙⲡⲓ ⲓⲱⲧ Ⲓⲟⲩⲇⲁ ⲡⲓⲓⲱⲧ ⲓ̀ⲁ ⲓⲥϫⲉⲛ",
+    "result": "matasto piestoi empekemtho ente tichrompi yot youda piyot ia isjen",
+    "unmapped": ""
+  },
+  {
+    "input": "ⲛ̀ⲟⲩⲭ̀ⲃⲟⲃ ⲭⲁⲙⲉ ⲭⲁⲧⲟⲩ ⲭⲁⲧⲉⲛ ⲛ̀ⲭⲁⲛⲟⲃⲓ ⲁⲅⲭ ⲅⲩⲙⲛⲁⲥⲓⲟⲛ ⲡⲁϣⲑⲉ ϣⲑⲟⲣⲧⲉⲣ ⲭⲉ̀ ⲁⲙⲏⲛⲁ",
+    "result": "enouekvob kame katou katen enkanovi ankh gymnasion pashte shtorter she amina",
+    "unmapped": ""
+  },
+  {
     "input": "ⲡⲛⲟⲩⲧⲉ",
     "result": "pnoute",
     "unmapped": ""
   },
   {
     "input": "ⲧⲉⲕⲕⲗⲏⲥⲓⲁ",
-    "result": "tekklesia",
+    "result": "tekklisia",
     "unmapped": ""
   },
   {
@@ -86,12 +136,12 @@
   },
   {
     "input": "Amen ⲁⲙⲏⲛ amen",
-    "result": "amen amen amen",
+    "result": "amen amin amen",
     "unmapped": ""
   },
   {
     "input": "Ϧⲉⲛ Ⲡⲭ̅ⲥ̅ Ⲓⲏ̅ⲥ̅ ⲡⲉⲛⲟ̅ⲥ̅. Ⲁⲙⲏⲛ ⲁ̅ⲗ̅",
-    "result": "khen pikhristos iesous penchois. amen allelouia",
+    "result": "khen pikhristos isous penchois. amin alleluia",
     "unmapped": ""
   },
   {
@@ -101,12 +151,12 @@
   },
   {
     "input": "ⲛⲏⲉ̅ⲑ̅ⲩ̅ ⲉ̅ⲑ̅ⲩ ⲉ̀̅ⲑ̅ⲩ̅ ⲑⲏⲉ̅ⲑ̅ⲩ̅ ⲙ̀Ⲡⲭ̅ⲥ̅",
-    "result": "neethouab ethouab ethouab theethouab embikhristos",
+    "result": "niethouab ethouab ethouab thiethouab empikhristos",
     "unmapped": ""
   },
   {
     "input": "ⲡⲉⲛⲥ̅ⲱ̅ⲣ̅ ⲡⲓⲡ̅ⲛ̅ⲁ̅ ⲭ̅ⲉ̅ ⲓ̅ⲗ̅ⲏ̅ⲙ̅ ⲇ̅ⲁ̅ⲇ̅ ⲑ̅ⲥ̅",
-    "result": "pensoter piepnevma shere ierousalem david theos",
+    "result": "pensotir piepnevma shere yerousalim david theos",
     "unmapped": ""
   },
   {
@@ -121,22 +171,22 @@
   },
   {
     "input": "Ⲭⲉⲣⲉ ⲛⲉ Ⲙⲁⲣⲓⲁ: ⲡ̀ⲥⲱϯ ⲛ̀Ⲁ̀ⲇⲁⲙ ⲡⲉⲛⲓⲱⲧ: ⲭ̅ⲉ̅: Ⲑ̀ⲙⲁⲩ ⲙ̀Ⲡⲓⲙⲁⲙ̀ⲫⲱⲧ",
-    "result": "shere ne maria: epsoti enadam peniot: shere: ethmav embimaemphot",
+    "result": "shere ne maria: epsoti enadam peniot: shere: ethmav empimaemfot",
     "unmapped": ""
   },
   {
     "input": "ⲭ︤ⲥ︥ ⲓ︦ⲏ︦ⲥ︦",
-    "result": "khristos iesous",
+    "result": "khristos isous",
     "unmapped": ""
   },
   {
     "input": "ⲛ̀ⲧⲉ Ⲫϯ, ⲙ̀Ⲫϯ Ⲫ̀ϯ ⲉ̀Ⲫϯ: ⲫ̅ϯ̅ ⲛ̀Ⲫϯ",
-    "result": "ende ephnouti, emephnouti ephnouti eephnouti: ephnouti enephnouti",
+    "result": "ente efnouti, emefnouti efnouti eefnouti: efnouti enefnouti",
     "unmapped": ""
   },
   {
     "input": "ⲁⲫϯ ⲡⲉⲛⲫϯ",
-    "result": "aphti penphti",
+    "result": "afti penfti",
     "unmapped": ""
   },
   {
@@ -146,7 +196,7 @@
   },
   {
     "input": "ⲛ̅ ⲙ̅ ⲁ̅ⲃ̅ ⲡ̅ⲛ̅ⲟⲩⲧⲉ ⲥ̅ⲛ̅ⲧⲉ",
-    "result": "n m ab pnoute snde",
+    "result": "n m ab pnoute snte",
     "unmapped": ""
   },
   {
@@ -156,7 +206,7 @@
   },
   {
     "input": "ⲙ̅ⲡⲉⲭ︤ⲥ︥ ⲛⲟⲙⲟⲥ̅ ⲁⲅⲓⲟⲥ̅ ⲣ̅ⲛ",
-    "result": "mbekhs nomos agios rn",
+    "result": "mpekhs nomos agios rn",
     "unmapped": ""
   },
   {
@@ -166,27 +216,27 @@
   },
   {
     "input": "Ϫⲉ Ⲡⲉⲛⲓⲱⲧ ⲉⲧϧⲉⲛ ⲛⲓⲫⲏⲟⲩⲓ ⲙⲁⲣⲉϥⲧⲟⲩⲃⲟ ⲛ̀ϫⲉ ⲡⲉⲕⲣⲁⲛ",
-    "result": "je peniot etkhen nipheoui mareftouvo enje pekran",
+    "result": "je peniot etkhen nifioui mareftouvo enje pekran",
     "unmapped": ""
   },
   {
-    "input": "Ⲁⲅⲓⲟⲥ ⲟ Ⲑⲉⲟⲥ: Ⲁⲅⲓⲟⲥ Ⲓⲥⲭⲩⲣⲟⲥ: Ⲁⲅⲓⲟⲥ Ⲁⲑⲁⲛⲁⲧⲟⲥ",
-    "result": "agios o theos: agios isshuros: agios athanatos",
+    "input": "Ⲁ̀ⲅⲓⲟⲥ ⲟ̀ Ⲑⲉⲟⲥ: ⲁ̀ⲅⲓⲟⲥ Ⲓⲥⲭⲩⲣⲟⲥ: ⲁ̀ⲅⲓⲟⲥ Ⲁ̀ⲑⲁⲛⲁⲧⲟⲥ",
+    "result": "agios o theos: agios isshyros: agios athanatos",
     "unmapped": ""
   },
   {
     "input": "Ⲕⲩⲣⲓⲉ ⲉ̀ⲗⲉⲏ̀ⲥⲟⲛ",
-    "result": "kurie eleeson",
+    "result": "kyrie eleison",
     "unmapped": ""
   },
   {
     "input": "Ⲡⲓⲭ̀ⲣⲓⲥⲧⲟⲥ ⲁϥⲧⲱⲛϥ ⲉ̀ⲃⲟⲗ ϧⲉⲛ ⲛⲏⲉⲑⲙⲱⲟⲩⲧ",
-    "result": "piekhristos aftonf evol khen neethmoout",
+    "result": "piekhristos aftonf evol khen niethmoout",
     "unmapped": ""
   },
   {
-    "input": "Ϣⲉⲣⲉ ⲛⲉ Ⲙⲁⲣⲓⲁ ϯϭ̀ⲣⲟⲙⲡⲓ ⲉⲑⲛⲉⲥⲱⲥ",
-    "result": "shere ne maria tiechrombi ethnesos",
+    "input": "Ⲭⲉⲣⲉ ⲛⲉ Ⲙⲁⲣⲓⲁ ϯϭ̀ⲣⲟⲙⲡⲓ ⲉⲑⲛⲉⲥⲱⲥ",
+    "result": "shere ne maria tiechrompi ethnesos",
     "unmapped": ""
   }
 ]

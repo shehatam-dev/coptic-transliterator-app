@@ -10,7 +10,7 @@ outputs to src/lib/__tests__/golden.json, which vitest replays against the
 TS port.
 
 The engine is VENDORED at scripts/reference/coptictranslit.py, and since
-v2.1.0 (Dec 2026: nomina sacra, Ⲫϯ and overlined numerals) the vendored copy
+v2.1.0 (Dec 2026: nomina sacra, Ⲫϯ and overlined numerals; v3.0.0, the Church's readings) the vendored copy
 IS the canonical engine: the sibling repo is archived at v2.0.0, which is also
 what PyPI has. When the sibling repo is present next to this one, a warning
 is printed if it holds a newer or equal version that differs, or one it can't
@@ -68,6 +68,17 @@ EDGE_CASES = [
     "ⲭⲉⲣⲉ",
     "ⲭⲣⲓⲥⲧⲟⲥ",
     "ⲛ̀ⲑⲟⲕ",
+    # v3.0.0: the Church's readings (docs/pronunciation.md), one line a rule
+    "Ⲕⲩⲣⲓⲉ ⲉ̀ⲗⲉⲏ̀ⲥⲟⲛ Ⲑⲱⲕ ⲧⲉ ϯϫⲟⲙ ⲛⲉⲙ ⲡⲓⲱ̀ⲟⲩ ϣⲁ ⲉ̀ⲛⲉϩ ⲁ̀ⲙⲏⲛ ⲁⲙⲏⲛ ⲛⲁⲙⲏⲛ ⲁⲗⲗⲏⲗⲟⲩⲓⲁ ⲁ̀ⲗⲗⲏⲗⲟⲩⲓ̀ⲁ",
+    "ⲧⲏⲣⲟⲩ ⲙ̀ⲙⲏⲓ ⲉ̀ϩ̀ⲣⲏⲓ ⲉⲧⲧⲁⲓⲏⲟⲩⲧ Ⲓⲏⲥⲟⲩⲥ Ⲅⲁⲃⲣⲓⲏⲗ ⲡⲓⲏ̀ⲓ ⲡ̀ⲏⲓ",
+    "ⲙⲁⲣⲧⲩⲣⲟⲥ ⲩ̀ⲡⲉⲣ Ⲙⲱⲩ̀ⲥⲏⲥ ⲁⲩ̀ ⲉ̀ⲩⲭⲏ Ⲇⲁⲩⲓⲇ ⲉⲑⲟⲩⲁⲃ ⲟⲩⲟϩ ⲟⲩⲱ̀ⲟⲩ",
+    "ϫⲉ ⲥⲁϫⲓ ϫⲏⲕ ϫⲓ̀ ϫⲟⲙ ⲉ̀ϫⲱⲛ ⲟⲩϫⲁⲓ ⲧⲁϫⲣⲟ ϩⲗⲟϫ ⲁ̀ⲣⲉϫ̀ⲫⲟ",
+    "ⲭⲏⲙⲓ ⲭⲁ ⲁϥⲭⲁⲩ ⲛ̀ⲧⲉϥⲭⲁ ⲭⲁⲣⲱⲟⲩ ⲭⲁⲛⲁⲁⲛ ⲭⲁⲙⲏ ⲡⲓⲭⲱ ⲭⲱ̀ⲣⲁ ⲭⲱⲣⲓⲥ ⲭⲱⲗⲉⲙ ⲉⲧⲭⲏ ⲑⲏⲉ̀ⲧⲟⲩⲭⲏ ⲁⲣⲭⲏ ⲇⲓⲁⲇⲟⲭⲏ",
+    "ⲡⲓⲭ̀ⲣⲱⲙ ⲡⲓⲭ̀ⲗⲟⲙ ⲭ̀ⲣⲟϥ ⲭ̀ⲟⲩⲁⲃ ⲭ̀ⲛⲁⲭⲁ ⲃⲉⲭⲉ ⲉⲛⲭⲁⲓ ⲯⲩⲭⲏ ⲉ̀ⲧⲁⲯ̀ⲩⲭⲏ ⲉⲩⲭⲏ Ⲙⲓⲭⲁⲏⲗ ⲓⲥⲭⲩⲣⲟⲥ ⲭ̀ⲣⲓⲥⲧⲟⲥ",
+    "ⲉⲃⲟⲗ ⲫⲟⲃⲟⲩ ⲁⲃⲃⲁ ⲧⲱⲃϩ ⲉⲃϣⲓ ⲧⲉⲃⲧ ⲛⲟⲩⲃ ⲁⲃⲣⲁⲁⲙ ⲥⲁⲃⲃⲁⲧⲟⲛ ⲃⲓ̀",
+    "ⲥⲁⲗⲡⲓⲅⲅⲟⲥ ⲁⲛⲁⲅⲕⲏ ⲥⲫⲓⲅⲝ ⲁⲅⲓⲟⲥ ⲅⲁⲣ ⲅ̀ⲣⲁⲫⲏ ⲁⲅⲓ̀",
+    "ⲙⲁⲧⲁⲥⲑⲟ ⲡⲓⲥ̀ⲑⲟⲓ ⲙ̀ⲡⲉⲕⲙ̀ⲑⲟ ⲛ̀ⲧⲉ ϯϭⲣⲟⲙⲡⲓ ⲓⲱⲧ Ⲓⲟⲩⲇⲁ ⲡⲓⲓⲱⲧ ⲓ̀ⲁ ⲓⲥϫⲉⲛ",
+    "ⲛ̀ⲟⲩⲭ̀ⲃⲟⲃ ⲭⲁⲙⲉ ⲭⲁⲧⲟⲩ ⲭⲁⲧⲉⲛ ⲛ̀ⲭⲁⲛⲟⲃⲓ ⲁⲅⲭ ⲅⲩⲙⲛⲁⲥⲓⲟⲛ ⲡⲁϣⲑⲉ ϣⲑⲟⲣⲧⲉⲣ ⲭⲉ̀ ⲁⲙⲏⲛⲁ",
     # Basics
     "ⲡⲛⲟⲩⲧⲉ",
     "ⲧⲉⲕⲕⲗⲏⲥⲓⲁ",

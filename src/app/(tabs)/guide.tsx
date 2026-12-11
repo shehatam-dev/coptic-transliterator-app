@@ -44,8 +44,8 @@ export default function GuideScreen() {
       />
       <Card title="Letter by letter">
         <Text style={s.caption}>
-          Greco-Bohairic pronunciation as used in Coptic Orthodox services. Context-sensitive
-          letters show their variants.
+          Greco-Bohairic, the pronunciation of Coptic Orthodox services, as the Southern US Diocese’s Coptic lessons
+          teach it. Letters that change with their neighbours show each sound.
         </Text>
         {[...ALPHABET, JINKIM].map((l) => (
           <View key={l.name} style={s.row}>
@@ -62,7 +62,7 @@ export default function GuideScreen() {
       <Card title="Abbreviations">
         <Text style={s.caption}>
           The liturgical books write holy names and a few common words short, under a line. The transliteration reads them in full; Ⲫϯ (God)
-          reads ephnouti even without the line, and an overlined number like {overlined('ⲣⲛ')} reads 150.
+          reads efnouti even without the line, and an overlined number like {overlined('ⲣⲛ')} reads 150.
         </Text>
         {NOMINA_SACRA.map(([key, full]) => (
           <View key={key} style={s.row}>

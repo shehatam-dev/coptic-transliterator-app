@@ -1,4 +1,4 @@
-import { useLocalSearchParams, useNavigation } from 'expo-router';
+import { Link, useLocalSearchParams, useNavigation } from 'expo-router';
 import { Fragment, useEffect } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 
@@ -65,7 +65,11 @@ export default function LibraryScreen() {
       </Card>
 
       <Text style={s.contribute}>
-        Missing a short response? Add it in texts/library.json on GitHub.
+        Missing an everyday response, or found a mistake in one? Write to{' '}
+        <Link href="mailto:hello@nayrouzstudio.com?subject=Coptic%20Transliterator" style={s.contributeLink}>
+          hello@nayrouzstudio.com
+        </Link>
+        .
       </Text>
     </Screen>
   );
@@ -80,5 +84,6 @@ const s = StyleSheet.create({
   occasion: { borderRadius: 999, borderWidth: 1, borderColor: 'rgba(227, 182, 92, 0.4)', paddingVertical: 3, paddingHorizontal: 10 },
   occasionText: { fontSize: 11, fontWeight: '600', color: colors.gold },
   meaning: { fontFamily: fonts.italic, fontSize: 16, color: colors.textMid, fontStyle: 'italic', marginTop: 4, marginBottom: 16, lineHeight: 21 },
+  contributeLink: { color: colors.gold, textDecorationLine: 'underline' },
   contribute: { fontSize: 12, color: colors.textDim, textAlign: 'center', maxWidth: 480, lineHeight: 18 },
 });

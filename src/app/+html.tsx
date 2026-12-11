@@ -12,7 +12,8 @@ import { colors } from '@/lib/theme';
 // Cormorant italic for the byline, Noto Sans Coptic so Coptic reads the same on
 // every device. swap: the system face shows until each arrives, never blank
 // text. The share card loads the same files under the same URLs. Focus rings
-// are the gold, not the browser's blue.
+// are the gold, not the browser's blue, and color-scheme keeps a computer's
+// scrollbars dark (they were white on the navy).
 const v = `?v=${ASSET_VERSION}`;
 // The three faces, declared once: FONT_FACES and the offline list both read them.
 const FONTS = {
@@ -37,6 +38,7 @@ const REGISTER_SW = `if ('serviceWorker' in navigator && location.hostname !== '
 }`;
 
 const FONT_FACES = `
+:root { color-scheme: dark; }
 @font-face { font-family: "NS Cinzel"; src: url(${FONTS.cinzel}) format("woff2"); font-weight: 400 900; font-display: swap; }
 @font-face { font-family: "NS Cormorant"; src: url(${FONTS.cormorant}) format("woff2"); font-weight: 300 700; font-style: italic; font-display: swap; }
 @font-face { font-family: "NS Coptic"; src: url(${FONTS.coptic}) format("woff2"); font-display: swap; }
@@ -58,6 +60,7 @@ export default function Root({ children }: PropsWithChildren) {
         <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
         <meta name="apple-mobile-web-app-title" content="Coptic" />
         <meta name="theme-color" content={colors.bg} />
+        <meta name="color-scheme" content="dark" />
         {/* The title, description, og:title/description/url and canonical are each
             page's own (PageMeta). These are the same on every page: the card a
             shared link shows (public/share/og.png, scripts/make-icons.py). */}

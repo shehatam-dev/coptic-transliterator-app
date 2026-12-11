@@ -1,12 +1,15 @@
-// Rule-based Coptic → Latin transliteration (Greco-Bohairic conventions).
+// Rule-based Coptic → Latin transliteration: plain letters that read the way the
+// Coptic Orthodox Church says the words, in its Greco-Bohairic pronunciation.
+// docs/pronunciation.md gives each rule, its source, and what was rejected.
 //
 // Line-for-line TypeScript port of the canonical Python engine
-// (vendored at scripts/reference/coptictranslit.py, v2.1.0). Parity is
+// (vendored at scripts/reference/coptictranslit.py, v3.0.0). Parity is
 // enforced by src/lib/__tests__/golden.json — regenerate it with
 // scripts/gen-golden.py whenever either engine changes, and keep the two
 // engines rule-identical.
 
-// Streamlined to lowercase only. ⲭ (Chi) is fully handled by contextual rules.
+// Streamlined to lowercase only. What applyContextualRules settles (ⲃ ⲅ ⲑ ⲭ ϫ in
+// context) has gone by the time these apply.
 const CHAR_MAP: [string, string][] = [
   ['ⲁ', 'a'],
   ['ⲃ', 'b'],
@@ -14,8 +17,7 @@ const CHAR_MAP: [string, string][] = [
   ['ⲇ', 'd'],
   ['ⲉ', 'e'],
   ['ⲍ', 'z'],
-  // Standardized to 'e' to match LLM examples (like tekklesia)
-  ['ⲏ', 'e'],
+  ['ⲏ', 'i'], // "ee as in meet": ⲧⲏⲣⲟⲩ tirou, ⲉ̀ⲗⲉⲏ̀ⲥⲟⲛ eleison
   ['ⲑ', 'th'],
   ['ⲓ', 'i'],
   ['ⲕ', 'k'],
@@ -28,15 +30,15 @@ const CHAR_MAP: [string, string][] = [
   ['ⲣ', 'r'],
   ['ⲥ', 's'],
   ['ⲧ', 't'],
-  ['ⲩ', 'u'],
-  ['ⲫ', 'ph'],
+  ['ⲩ', 'y'], // said "ee" when alone, spelled as English spells it in Greek words: kyrie, martyros, hymnos
+  ['ⲫ', 'f'],
   ['ⲯ', 'ps'],
   ['ⲱ', 'o'], // ASCII representation of Omega
   ['ϣ', 'sh'],
   ['ϥ', 'f'],
   ['ϧ', 'kh'],
   ['ϩ', 'h'],
-  ['ϫ', 'j'],
+  ['ϫ', 'g'], // "j" before ⲉ ⲓ ⲏ (a contextual rule)
   ['ϭ', 'ch'], // Shima is standardly mapped to ch (as in church)
   ['ϯ', 'ti'],
   ['ⲋ', '6'], // Soou is the number 6, not 'f'
@@ -161,41 +163,67 @@ function expandWord(word: string): string {
   return word;
 }
 
-/** Context-sensitive rules based on Greco-Bohairic pronunciation. */
+// ⲭ is "k" in words of Coptic origin, and "sh" or "kh" in Greek ones (see
+// applyContextualRules). A program can't see a word's origin, so the Coptic ones
+// are listed by stem, as in the Python engine, which says what each one means.
+const L = '\u2c80-\u2ce4\u03e2-\u03ef'; // a Coptic letter (inside a class)
+const END = `(?!\u0300?[${L}])`; // no letter follows: the word, or this part of it, ends here
+const NATIVE_CHI = new RegExp(
+  'ⲭ(?=\u0300?(?:' +
+    // ⲭⲁ, alone or with the ending that says whom (ⲭⲁⲩ, ⲭⲁϥ, ⲭⲁⲥ, ⲭⲁⲛ…), ⲉⲛⲭⲁⲓ; ⲭⲁⲣⲱ-, ⲭⲁⲛⲟⲃⲓ, ⲭⲁⲕⲓ, ⲭⲁⲙⲏ, ⲭⲁⲙⲉ
+    `ⲁ(?:(?:ⲩ|ϥ|ⲥ|ⲛ|ⲧ|ⲕ|ⲓ|ⲧⲟⲩ|ⲧⲉⲛ)?${END}|ⲣⲱ|ⲛⲟⲃⲓ|ⲕⲓ|ⲙⲏ${END}|ⲙⲉ)` +
+    // ⲭⲱ alone, ⲭⲱⲗⲉⲙ; ⲭⲏⲙⲓ, ⲭ̀ⲗⲟⲙ, ⲭ̀ⲣⲱⲙ, ⲭ̀ⲣⲟϥ, ⲭ̀ⲃⲟⲃ
+    `|ⲱ(?:${END}|ⲗⲉⲙ)|ⲏⲙⲓ|ⲗⲟⲙ|ⲣⲱⲙ|ⲣⲟϥ|ⲃⲟⲃ))` +
+    // ⲭⲏ at a word's end, but not the Greek nouns: -ⲣⲭⲏ, -ⲟⲭⲏ, and -ⲩⲭⲏ unless that ⲩ is ⲟⲩ
+    `|(?<![ⲣⲟ])(?<!(?<!ⲟ)ⲩ)ⲭ(?=ⲏ${END})` +
+    // ⲃⲉⲭⲉ; and "you", a word's first letter, written with its jinkim
+    `|(?<=ⲃⲉ)ⲭ(?=ⲉ${END})` +
+    `|(?<![${L}\u0300-\u036f])ⲭ(?=\u0300[ⲟⲛ])`,
+  'g',
+);
+
+// ⲃ is "b" before a consonant, but the diocese's notes list these as "v" all the
+// same: ⲁⲃⲃⲁ (Avva), ⲧⲱⲃϩ (pray), ⲉⲃϣⲓ (slumber), ⲧⲉⲃⲧ (fish).
+const V_WORDS = /ⲃ(?=ⲃ)|(?<=ⲃ)ⲃ|(?<=ⲧⲱ)ⲃ(?=ϩ)|(?<=ⲉ)ⲃ(?=ϣⲓ)|(?<=ⲧⲉ)ⲃ(?=ⲧ)/g;
+
+/** Context-sensitive rules based on Greco-Bohairic pronunciation. \ue000 marks a vowel that carries a jinkim. */
 function applyContextualRules(text: string): string {
-  // Upsilon (ⲩ) contextual rules - must happen before Alpha/Ei mappings
-  // ⲩ -> v after ⲁ (a) or ⲉ (e)
+  // Alleluia keeps the form most service books print (Amen follows the ⲏ rule: amin)
+  text = text.replace(/\ue000?ⲁⲗⲗⲏⲗⲟⲩ\ue000?ⲓ\ue000?ⲁ/g, 'alleluia');
+
+  // Veeta (ⲃ): v before a vowel and in a few listed words, b elsewhere
+  text = text.replace(V_WORDS, 'v');
+  text = text.replace(/ⲃ(?=\ue000?[ⲁⲉⲓⲏⲟⲩⲱ])/g, 'v');
+  text = text.replace(/ⲃ/g, 'b');
+
+  // Gamma (ⲅ): n before ⲅ ⲕ ⲝ ⲭ (and the second of two is a plain g), g before ⲉ ⲏ ⲓ ⲩ, gh elsewhere
+  text = text.replace(/ⲅⲅ/g, 'ng');
+  text = text.replace(/ⲅ(?=[ⲕⲝⲭ])/g, 'n');
+  text = text.replace(/ⲅ(?=\ue000?[ⲓⲉⲏⲩ])/g, 'g');
+  text = text.replace(/ⲅ/g, 'gh');
+
+  // Janja (ϫ): j before ⲉ ⲓ ⲏ, g elsewhere (the character map's)
+  text = text.replace(/ϫ(?=\ue000?[ⲉⲓⲏ])/g, 'j');
+
+  // Chi (ⲭ), in Greek words (the Coptic ones are "k" already): sh before ⲉ ⲏ ⲓ ⲩ, kh elsewhere
+  text = text.replace(/ⲭ(?=\ue000?[ⲉⲏⲓⲩ])/g, 'sh');
+  text = text.replace(/ⲭ/g, 'kh');
+
+  // Theta (ⲑ): t after ⲥ or ϣ, th elsewhere
+  text = text.replace(/(?<=[ⲥϣ])ⲑ/g, 't');
+
+  // Upsilon (ⲩ): ou after ⲟ, v after ⲁ or ⲉ, "ee" (written y) elsewhere
+  text = text.replace(/ⲟⲩ/g, 'ou');
   text = text.replace(/([ⲁⲉ])ⲩ/g, '$1v');
 
-  // Standardize Ou early
-  text = text.replace(/ⲟⲩ/g, 'ou'); // ⲟⲩ -> ou
+  // Iota (ⲓ): y at a word's start before a vowel (ⲓⲱⲧ yot, ⲓⲁⲕⲱⲃ yakob) and after another ⲓ (ⲡⲓⲓⲱⲧ piyot).
+  text = text.replace(/(?<![a-z\ue000\u2c80-\u2ce4\u03e2-\u03ef])ⲓ(?=[ⲁⲉⲟⲱo])/g, 'y');
+  text = text.replace(/(?<=ⲓ)ⲓ(?=[ⲁⲉⲟⲱo])/g, 'y');
 
-  // Veeta (ⲃ) contextual rules
-  text = text.replace(/ⲃ(?=[ⲁⲉⲓⲏⲟⲩⲱ])/g, 'v'); // ⲃ -> v before vowels
-  text = text.replace(/ⲃ/g, 'b'); // ⲃ -> b elsewhere
-
-  // Gamma (ⲅ) contextual rules
-  // ⲅ -> n before another ⲅ (ng)
-  text = text.replace(/ⲅ(?=ⲅ)/g, 'n');
-  // ⲅ -> g before front vowels
-  text = text.replace(/ⲅ(?=[ⲓⲉⲏⲩ])/g, 'g');
-  text = text.replace(/ⲅ/g, 'gh'); // ⲅ -> gh elsewhere
-
-  // Chi (ⲭ) contextual rules
-  // ⲭ -> sh before front vowels
-  text = text.replace(/ⲭ(?=[ⲉⲏⲓⲩ])/g, 'sh');
-  text = text.replace(/ⲭ/g, 'kh'); // ⲭ -> kh elsewhere
-
-  // Consonant softening rules (Greek influence)
-  // ⲧ -> d after ⲛ (e.g., Pantokrator -> Pandokrator)
-  text = text.replace(/(?<=ⲛ)ⲧ/g, 'd');
-  // ⲡ -> b after ⲙ (e.g., Ampelon -> Ambelon)
-  text = text.replace(/(?<=ⲙ)ⲡ/g, 'b');
-
-  // Multi-character sequences (double consonants)
-  text = text.replace(/ⲕⲕ/g, 'kk');
-  text = text.replace(/ⲙⲙ/g, 'mm');
-  text = text.replace(/ⲛⲛ/g, 'nn');
+  // Eta (ⲏ) beside ⲓ is one "ee", not two: ⲉ̀ϩ̀ⲣⲏⲓ ehri, ⲙ̀ⲙⲏⲓ emmi, ⲧⲁⲓⲏⲟⲩⲧ taiout. Only the names in -ⲓⲏⲗ
+  // (Ⲅⲁⲃⲣⲓⲏⲗ, Ⲇⲁⲛⲓⲏⲗ) say both, written "ie" as English writes them.
+  text = text.replace(/ⲓⲏ(?=ⲗ)/g, 'ⲓe');
+  text = text.replace(/ⲓⲏ|ⲏⲓ/g, 'ⲓ');
 
   return text;
 }
@@ -219,9 +247,17 @@ export function translitWithWarnings(text: string | null | undefined): {
   // 1b. Write out the abbreviations: nomina sacra, Ⲫϯ, overlined numerals.
   t = t.replace(WORD, expandWord);
 
+  // 1c. ⲭ in words of Coptic origin is "k". Before the jinkim becomes a letter,
+  // since the pronoun "you" is known by it.
+  t = t.replace(NATIVE_CHI, 'ⲕ');
+
   // 2. Handle the Jinkim (grave accent ̀) before stripping other diacritics.
   // When over a consonant, it adds an 'e' sound before it (e.g., ⲛ̀ -> en).
   t = t.replace(/([ⲃⲅⲇⲍⲑⲕⲗⲙⲛⲝⲡⲣⲥⲧⲫⲭⲯϣϥϧϩϫϭϯ])\u0300/g, 'e$1');
+
+  // ...and over a vowel it starts a new syllable: kept as a mark of its own
+  // (U+E000, a private-use character), so that vowel and the one before it aren't read as a pair.
+  t = t.replace(/([ⲁⲉⲏⲓⲟⲩⲱ])\u0300/g, '\ue000$1');
 
   // 3. Remove any remaining combining diacritics (e.g., supralinear strokes over vowels)
   t = t.replace(COMBINING_MARKS, '');
@@ -233,6 +269,7 @@ export function translitWithWarnings(text: string | null | undefined): {
   for (const [coptic, latin] of CHAR_MAP) {
     result = result.split(coptic).join(latin);
   }
+  result = result.split('\ue000').join('');
 
   // 6. Collect unmapped Coptic characters (Unicode blocks 2C80-2CFF and 03E2-03EF)
   const unmapped = [...new Set([...result].filter(isCopticCodepoint))].join('');
