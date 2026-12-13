@@ -10,7 +10,7 @@ the diocese's lecture notes), checked against 796 verses that the Coptish
 Datastore gives in Coptic and in a church reader's own English letters; see
 docs/pronunciation.md for each rule, its source and what was rejected.
 This package is the canonical engine behind the Coptic Transliteration Tool
-(https://ai-coptic-transliterator.streamlit.app).
+(https://coptic.nayrouzstudio.com).
 
 Usage:
     >>> from coptictranslit import translit

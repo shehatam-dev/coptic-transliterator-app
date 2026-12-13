@@ -2,6 +2,8 @@
 
 > An offline-first web & mobile app that transliterates Coptic text to Latin script (Greco-Bohairic conventions), so English speakers can follow along with Coptic Orthodox services. The successor to the [Streamlit tool](https://github.com/shehatam-dev/coptic-transliterator-llm), rebuilt as an Expo PWA.
 
+**👉 Use it at <https://coptic.nayrouzstudio.com>** — free, no sign-up, installable on your phone.
+
 ## ✨ Features
 
 - **⚡ Instant, offline transliteration** — the rule engine runs entirely on your device; nothing is sent anywhere and it works with no connection (pew-proof).
