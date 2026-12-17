@@ -3,10 +3,11 @@
     "public": "dist",
     "cleanUrls": true,
     "ignore": ["firebase.json", "**/.*"],
-    "rewrites": [
+    "redirects": [
       {
-        "source": "**",
-        "destination": "/index.html"
+        "regex": "^/(?P<path>.+)/$",
+        "destination": "/:path",
+        "type": 301
       }
     ],
     "headers": [
