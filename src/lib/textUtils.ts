@@ -5,7 +5,6 @@
 // than sent as one oversized request.
 export const LLM_CHUNK_CHARS = 4000;
 export const LLM_MAX_CHUNKS = 3;
-export const LLM_MAX_CHARS = LLM_CHUNK_CHARS * LLM_MAX_CHUNKS;
 
 // Coptic Unicode blocks: main block + the Coptic letters inside Greek block
 const COPTIC_RANGES: [number, number][] = [
