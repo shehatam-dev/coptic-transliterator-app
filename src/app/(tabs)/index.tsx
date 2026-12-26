@@ -11,7 +11,7 @@ import { SeasonLine } from '@/components/SeasonLine';
 import { ALPHABET } from '@/lib/alphabet';
 import { APP_DESCRIPTION, APP_TITLE } from '@/lib/site';
 import { translitWithWarnings } from '@/lib/translit';
-import { CARD_MAX, colors, fonts } from '@/lib/theme';
+import { CARD_MAX, colors, fonts, radius } from '@/lib/theme';
 
 const VIEWS = ['Latin', 'Interlinear'] as const;
 type ViewMode = (typeof VIEWS)[number];
@@ -199,34 +199,34 @@ export default function TransliterateScreen() {
 }
 
 const s = StyleSheet.create({
-  input: { width: '100%', minHeight: 104, backgroundColor: colors.inputBg, color: colors.text, padding: 14, borderRadius: 12, borderWidth: 1, borderColor: colors.inputBorder, fontFamily: fonts.coptic, fontSize: 20, lineHeight: 30, textAlignVertical: 'top' },
+  input: { width: '100%', minHeight: 104, backgroundColor: colors.inputBg, color: colors.text, padding: 14, borderRadius: radius.control, borderWidth: 1, borderColor: colors.inputBorder, fontFamily: fonts.coptic, fontSize: 20, lineHeight: 30, textAlignVertical: 'top' },
   inputActions: { flexDirection: 'row', gap: 8, marginTop: 12 },
 
-  chip: { paddingVertical: 6, paddingHorizontal: 13, borderRadius: 999, borderWidth: 1, borderColor: colors.inputBorder },
-  chipActive: { borderColor: colors.gold, backgroundColor: 'rgba(227, 182, 92, 0.12)' },
+  chip: { paddingVertical: 6, paddingHorizontal: 13, borderRadius: radius.control, borderWidth: 1, borderColor: colors.inputBorder },
+  chipActive: { borderColor: colors.gold, backgroundColor: colors.goldTint },
   chipLabel: { fontSize: 12.5, fontWeight: '600', color: colors.textMid },
   chipLabelActive: { color: colors.gold },
   copyChip: { flexDirection: 'row', alignItems: 'center', gap: 5, marginLeft: 'auto' },
 
   palette: { flexDirection: 'row', flexWrap: 'wrap', gap: 6, marginTop: 12, maxWidth: CARD_MAX },
-  key: { width: 40, height: 42, borderRadius: 10, backgroundColor: colors.inputBg, borderWidth: 1, borderColor: colors.cardBorder, alignItems: 'center', justifyContent: 'center' },
+  key: { width: 40, height: 42, borderRadius: radius.control, backgroundColor: colors.inputBg, borderWidth: 1, borderColor: colors.cardBorder, alignItems: 'center', justifyContent: 'center' },
   keyWide: { width: 66 },
   keyGlyph: { fontFamily: fonts.coptic, fontSize: 19, color: colors.text },
   keyLabel: { fontSize: 11, fontWeight: '600', color: colors.textMid },
 
   viewRow: { flexDirection: 'row', alignItems: 'center', gap: 8, marginBottom: 14, width: '100%' },
 
-  warn: { flexDirection: 'row', alignItems: 'center', gap: 6, backgroundColor: 'rgba(242, 182, 90, 0.08)', borderColor: 'rgba(242, 182, 90, 0.35)', borderWidth: 1, borderRadius: 10, paddingVertical: 6, paddingHorizontal: 10, marginBottom: 12 },
+  warn: { flexDirection: 'row', alignItems: 'center', gap: 6, backgroundColor: 'rgba(242, 182, 90, 0.08)', borderColor: 'rgba(242, 182, 90, 0.35)', borderWidth: 1, borderRadius: radius.control, paddingVertical: 6, paddingHorizontal: 10, marginBottom: 12 },
   warnText: { flex: 1, fontSize: 12, color: colors.amber },
 
   empty: { fontSize: 13.5, color: colors.textDim, lineHeight: 20 },
   output: { fontSize: 19, color: colors.gold, lineHeight: 29, fontWeight: '500' },
 
   aiBlock: { borderLeftWidth: 2, borderLeftColor: colors.goldDeep, paddingLeft: 12, marginBottom: 16 },
-  aiLabel: { fontSize: 11, fontWeight: '700', color: colors.gold, textTransform: 'uppercase', letterSpacing: 2, marginBottom: 6 },
-  subLabel: { fontSize: 11, fontWeight: '700', color: colors.textDim, textTransform: 'uppercase', letterSpacing: 2, marginBottom: 6 },
+  aiLabel: { fontSize: 14, fontWeight: '600', color: colors.gold, marginBottom: 6 },
+  subLabel: { fontSize: 14, fontWeight: '600', color: colors.textDim, marginBottom: 6 },
   aiRow: { marginTop: 16 },
-  aiChip: { alignSelf: 'flex-start', borderColor: 'rgba(227, 182, 92, 0.5)' },
+  aiChip: { alignSelf: 'flex-start', borderColor: colors.goldBorder },
   aiStatus: { flexDirection: 'row', alignItems: 'center', gap: 8 },
   aiStatusText: { fontSize: 12.5, color: colors.textDim },
 });

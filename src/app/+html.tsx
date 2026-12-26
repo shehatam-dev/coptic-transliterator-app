@@ -8,15 +8,17 @@ import { ASSET_VERSION } from '@/lib/assets';
 import { SITE_URL } from '@/lib/site';
 import { colors } from '@/lib/theme';
 
-// Nayrouz Studio's faces (public/fonts, OFL, subset WOFF2): Cinzel for titles,
-// Cormorant italic for the byline, Noto Sans Coptic so Coptic reads the same on
-// every device. swap: the system face shows until each arrives, never blank
-// text. The share card loads the same files under the same URLs. Focus rings
-// are the gold, not the browser's blue, and color-scheme keeps a computer's
-// scrollbars dark (they were white on the navy).
+// Nayrouz Studio's faces (public/fonts, OFL, subset WOFF2): El Messiri for
+// titles, Noto Sans Coptic so Coptic reads the same on every device, Cinzel for
+// a name's Latin capitals. swap: the system face shows until each arrives,
+// never blank text. The share card draws with Cinzel and Cormorant, which it
+// loads itself under the same URLs. Focus rings are the gold, not the browser's
+// blue, and color-scheme keeps a computer's scrollbars dark (they were white).
 const v = `?v=${ASSET_VERSION}`;
-// The three faces, declared once: FONT_FACES and the offline list both read them.
+// Each face's address, once: FONT_FACES and the offline list both read them (the card's Cormorant too, so a card can
+// be made offline).
 const FONTS = {
+  messiri: `/fonts/ElMessiri.woff2${v}`,
   cinzel: `/fonts/Cinzel.woff2${v}`,
   cormorant: `/fonts/Cormorant-Italic.woff2${v}`,
   coptic: `/fonts/NotoSansCoptic.woff2${v}`,
@@ -39,8 +41,8 @@ const REGISTER_SW = `if ('serviceWorker' in navigator && location.hostname !== '
 
 const FONT_FACES = `
 :root { color-scheme: dark; }
+@font-face { font-family: "El Messiri"; src: url(${FONTS.messiri}) format("woff2"); font-weight: 500 700; font-display: swap; }
 @font-face { font-family: "NS Cinzel"; src: url(${FONTS.cinzel}) format("woff2"); font-weight: 400 900; font-display: swap; }
-@font-face { font-family: "NS Cormorant"; src: url(${FONTS.cormorant}) format("woff2"); font-weight: 300 700; font-style: italic; font-display: swap; }
 @font-face { font-family: "NS Coptic"; src: url(${FONTS.coptic}) format("woff2"); font-display: swap; }
 :focus-visible { outline: 2px solid ${colors.gold}; outline-offset: 2px; }
 `;
@@ -77,7 +79,7 @@ export default function Root({ children }: PropsWithChildren) {
             is bumped whenever scripts/make-icons.py replaces the icons. */}
         <link rel="manifest" href="/manifest.json" />
         <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2" />
-        <link rel="preload" href={`/fonts/Cinzel.woff2${v}`} as="font" type="font/woff2" crossOrigin="anonymous" />
+        <link rel="preload" href={`/fonts/ElMessiri.woff2${v}`} as="font" type="font/woff2" crossOrigin="anonymous" />
         <link rel="preload" href={`/fonts/NotoSansCoptic.woff2${v}`} as="font" type="font/woff2" crossOrigin="anonymous" />
         <style dangerouslySetInnerHTML={{ __html: FONT_FACES }} />
         <ScrollViewStyleReset />

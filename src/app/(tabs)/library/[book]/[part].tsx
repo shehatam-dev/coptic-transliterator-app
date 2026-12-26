@@ -9,7 +9,7 @@ import { Card, Screen } from '@/components/Screen';
 import { SourceCredit } from '@/components/SourceCredit';
 import { BOOKS, copticVerseCount, findBook, findPart, neighbours, SEASON_LABEL, type Section, sectionHeading } from '@/lib/coptish';
 import { translit } from '@/lib/translit';
-import { CARD_MAX, colors, fonts } from '@/lib/theme';
+import { CARD_MAX, colors } from '@/lib/theme';
 
 export function generateStaticParams(): { book: string; part: string }[] {
   return BOOKS.flatMap((b) => b.parts.map((p) => ({ book: b.slug, part: p.slug })));
@@ -98,17 +98,17 @@ function VerseView({ coptic, english, first }: { coptic: string; english: string
   return (
     <View style={!first && s.verseGap}>
       {coptic ? <Interlinear source={coptic} latin={latin} /> : null}
-      {/* Under Coptic, the English is its translation (Cormorant italic); said on its
-          own, it's the text itself, in the plain face. */}
+      {/* Under Coptic, the English is its translation, quieter; said on its own,
+          it's the text itself. */}
       {english ? <Text style={coptic ? s.english : s.englishOnly}>{english}</Text> : null}
     </View>
   );
 }
 
 const s = StyleSheet.create({
-  verseGap: { marginTop: 14, paddingTop: 14, borderTopWidth: 1, borderTopColor: 'rgba(243, 238, 226, 0.06)' },
-  english: { fontFamily: fonts.italic, fontStyle: 'italic', fontSize: 16, lineHeight: 22, color: colors.textMid },
+  verseGap: { marginTop: 14, paddingTop: 14, borderTopWidth: 1, borderTopColor: colors.divider },
+  english: { fontSize: 15, lineHeight: 22, color: colors.textMid },
   englishOnly: { fontSize: 16, lineHeight: 23, color: colors.textSoft },
-  season: { width: '100%', maxWidth: CARD_MAX, fontSize: 11, fontWeight: '700', color: colors.gold, textTransform: 'uppercase', letterSpacing: 2.4, marginTop: -8, marginBottom: 16 },
-  note: { width: '100%', maxWidth: CARD_MAX, fontFamily: fonts.italic, fontStyle: 'italic', fontSize: 15, color: colors.textDim, marginBottom: 14, paddingHorizontal: 4 },
+  season: { width: '100%', maxWidth: CARD_MAX, fontSize: 14, fontWeight: '600', color: colors.gold, marginTop: -6, marginBottom: 16 },
+  note: { width: '100%', maxWidth: CARD_MAX, fontSize: 14, lineHeight: 20, color: colors.textDim, marginBottom: 14, paddingHorizontal: 4 },
 });

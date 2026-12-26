@@ -10,7 +10,7 @@ import { StyleSheet, Text } from 'react-native';
 import { LinkRow } from '@/components/LinkRow';
 import { PageMeta } from '@/components/PageMeta';
 import { Card, Screen } from '@/components/Screen';
-import { colors, fonts } from '@/lib/theme';
+import { colors } from '@/lib/theme';
 
 export default function NotFoundScreen() {
   return (
@@ -32,5 +32,5 @@ export default function NotFoundScreen() {
 }
 
 const s = StyleSheet.create({
-  lede: { width: '100%', maxWidth: 640, fontFamily: fonts.italic, fontStyle: 'italic', fontSize: 17, color: colors.textMid, marginTop: -8, marginBottom: 16 },
+  lede: { width: '100%', maxWidth: 640, fontSize: 16, lineHeight: 23, color: colors.textMid, marginTop: -4, marginBottom: 16 },
 });

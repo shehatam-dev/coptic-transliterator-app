@@ -39,7 +39,7 @@ function NowCard({ today }: { today: string | null }) {
       )}
       {todays ? (
         <View style={s.todayRow}>
-          <Text style={s.todayLabel}>TODAY</Text>
+          <Text style={s.todayLabel}>Today</Text>
           <Text style={s.todayName}>{todays.name}</Text>
           <Text style={s.todayCoptic}>{todays.coptic}</Text>
         </View>
@@ -68,7 +68,7 @@ function DayRow({ day, today, first }: { day: ChurchDay; today: string | null; f
       <View style={s.main}>
         <Text style={nameStyle}>{day.name}</Text>
         <Text style={s.meta}>
-          <Text style={s.kind}>{day.kind.toUpperCase()}</Text>
+          <Text style={s.kind}>{day.kind}</Text>
           {day.note ? `  ${day.note}` : ''}
         </Text>
       </View>
@@ -112,13 +112,13 @@ export default function CalendarScreen() {
 }
 
 const s = StyleSheet.create({
-  seasonName: { fontFamily: fonts.title, fontSize: 21, fontWeight: '700', color: colors.text, letterSpacing: 0.4 },
-  seasonWhen: { fontFamily: fonts.italic, fontStyle: 'italic', fontSize: 17, color: colors.gold, marginTop: 2, marginBottom: 8 },
+  seasonName: { fontFamily: fonts.title, fontSize: 25, lineHeight: 30, fontWeight: '600', color: colors.text },
+  seasonWhen: { fontSize: 15, fontWeight: '600', color: colors.gold, marginTop: 2, marginBottom: 8 },
   line: { fontSize: 14, color: colors.textMid, lineHeight: 21 },
   todayRow: { flexDirection: 'row', alignItems: 'baseline', flexWrap: 'wrap', gap: 8, marginTop: 14, paddingTop: 12, borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: colors.goldLine },
-  todayLabel: { fontSize: 11, fontWeight: '700', color: colors.gold, letterSpacing: 2 },
+  todayLabel: { fontSize: 14, fontWeight: '700', color: colors.gold },
   todayName: { fontSize: 15, fontWeight: '700', color: colors.text },
-  todayCoptic: { fontFamily: fonts.italic, fontStyle: 'italic', fontSize: 16, color: colors.textMid },
+  todayCoptic: { fontSize: 14.5, color: colors.textMid },
   next: { fontSize: 13.5, color: colors.textDim, marginTop: 12, lineHeight: 20 },
   nextName: { color: colors.textSoft, fontWeight: '600' },
 
@@ -129,14 +129,14 @@ const s = StyleSheet.create({
   when: { width: 82, paddingTop: 1 },
   date: { fontSize: 13, color: colors.textMid, fontVariant: ['tabular-nums'] },
   datePast: { fontSize: 13, color: colors.textDim, fontVariant: ['tabular-nums'] },
-  coptic: { fontFamily: fonts.italic, fontStyle: 'italic', fontSize: 15.5, color: colors.textMid, marginTop: 1 },
-  copticPast: { fontFamily: fonts.italic, fontStyle: 'italic', fontSize: 15.5, color: colors.textDim, marginTop: 1 },
+  coptic: { fontSize: 13, color: colors.textMid, marginTop: 1 },
+  copticPast: { fontSize: 13, color: colors.textDim, marginTop: 1 },
   main: { flex: 1 },
   name: { fontSize: 15, fontWeight: '600', color: colors.text },
   nameMajor: { fontSize: 15, fontWeight: '700', color: colors.gold },
   namePast: { fontSize: 15, fontWeight: '600', color: colors.textMid },
   meta: { fontSize: 12.5, color: colors.textDim, marginTop: 2, lineHeight: 18 },
-  kind: { fontSize: 10.5, fontWeight: '700', letterSpacing: 1.2, color: colors.textDim },
+  kind: { fontWeight: '600', color: colors.textDim },
 
   source: { fontSize: 12.5, color: colors.textDim, lineHeight: 18, marginTop: 12 },
   link: { color: colors.gold, textDecorationLine: 'underline' },

@@ -4,7 +4,7 @@ import { type Href, Link } from 'expo-router';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { Icon } from '@/components/Icon';
-import { colors, fonts } from '@/lib/theme';
+import { colors } from '@/lib/theme';
 
 interface Props {
   href: Href;
@@ -44,6 +44,6 @@ const s = StyleSheet.create({
   index: { width: 22, fontSize: 12, fontWeight: '600', color: colors.textDim, textAlign: 'right' },
   body: { flex: 1 },
   title: { fontSize: 16, fontWeight: '600', color: colors.text },
-  subtitle: { fontFamily: fonts.italic, fontStyle: 'italic', fontSize: 14, color: colors.textMid, marginTop: 1 },
+  subtitle: { fontSize: 13.5, lineHeight: 19, color: colors.textMid, marginTop: 1 },
   detail: { fontSize: 12, color: colors.textDim },
 });

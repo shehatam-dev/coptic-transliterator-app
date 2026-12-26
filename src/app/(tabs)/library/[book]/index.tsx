@@ -6,7 +6,7 @@ import { PageMeta } from '@/components/PageMeta';
 import { Card, Screen } from '@/components/Screen';
 import { SourceCredit } from '@/components/SourceCredit';
 import { BOOKS, copticVerseCount, findBook, SEASON_LABEL } from '@/lib/coptish';
-import { colors, fonts } from '@/lib/theme';
+import { colors } from '@/lib/theme';
 
 export function generateStaticParams(): { book: string }[] {
   return BOOKS.map((b) => ({ book: b.slug }));
@@ -57,5 +57,5 @@ export default function BookScreen() {
 }
 
 const s = StyleSheet.create({
-  lede: { width: '100%', maxWidth: 640, fontFamily: fonts.italic, fontStyle: 'italic', fontSize: 17, color: colors.textMid, marginTop: -8, marginBottom: 16 },
+  lede: { width: '100%', maxWidth: 640, fontSize: 16, lineHeight: 23, color: colors.textMid, marginTop: -4, marginBottom: 16 },
 });

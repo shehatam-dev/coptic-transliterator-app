@@ -24,7 +24,7 @@ export default function TabsLayout() {
     <Tabs
       screenOptions={{
         headerShown: false,
-        // A solid deep-navy bar under a gold hairline (no blur: see Screen.tsx).
+        // A solid deep-indigo bar under a gold hairline (no blur: see Screen.tsx).
         tabBarStyle: { backgroundColor: colors.tabBar, borderTopColor: colors.goldLine },
         // The tab item is a fixed-height flex column (icon + label). Icon + label
         // + padding just exceed it, so the label (flex-shrink:1) collapses below

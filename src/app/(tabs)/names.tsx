@@ -8,7 +8,7 @@ import { PressableScale } from '@/components/PressableScale';
 import { Card, Screen } from '@/components/Screen';
 import { ORDER_URL, hasOtherScript, lettersOf, nameInCoptic, soundNotes, type NameEntry } from '@/lib/names';
 import { canShareCard, canShareFiles, prepareShareCard, shareNameCard, type BySound, type ShareOutcome } from '@/lib/shareCard';
-import { colors, fonts } from '@/lib/theme';
+import { colors, fonts, radius } from '@/lib/theme';
 
 // In development the list's unchecked spellings show too, marked as unchecked,
 // so they can be looked at before they are checked against the church's texts. The
@@ -204,25 +204,25 @@ export default function NamesScreen() {
 }
 
 const s = StyleSheet.create({
-  input: { width: '100%', backgroundColor: colors.inputBg, color: colors.text, paddingHorizontal: 14, paddingVertical: 12, borderRadius: 12, borderWidth: 1, borderColor: colors.inputBorder, fontSize: 18 },
+  input: { width: '100%', backgroundColor: colors.inputBg, color: colors.text, paddingHorizontal: 14, paddingVertical: 12, borderRadius: radius.control, borderWidth: 1, borderColor: colors.inputBorder, fontSize: 18 },
   hint: { fontSize: 12.5, color: colors.amber, marginTop: 10, lineHeight: 18 },
   examples: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginTop: 12 },
-  chip: { paddingVertical: 6, paddingHorizontal: 13, borderRadius: 999, borderWidth: 1, borderColor: colors.inputBorder },
+  chip: { paddingVertical: 6, paddingHorizontal: 13, borderRadius: radius.control, borderWidth: 1, borderColor: colors.inputBorder },
   chipLabel: { fontSize: 12.5, fontWeight: '600', color: colors.textMid },
 
   coptic: { fontFamily: fonts.coptic, fontSize: 64, lineHeight: 84, color: colors.text, textAlign: 'center', width: '100%' },
-  latin: { fontFamily: fonts.title, fontSize: 16, fontWeight: '700', letterSpacing: 6, color: colors.gold, textAlign: 'center', width: '100%', marginTop: 2, marginBottom: 16 },
+  latin: { fontFamily: fonts.card, fontSize: 16, fontWeight: '700', letterSpacing: 6, color: colors.gold, textAlign: 'center', width: '100%', marginTop: 2, marginBottom: 16 },
 
   badges: { alignItems: 'center', gap: 6, marginBottom: 18, width: '100%' },
-  badge: { borderRadius: 999, paddingVertical: 6, paddingHorizontal: 12, borderWidth: 1 },
+  badge: { borderRadius: radius.control, paddingVertical: 6, paddingHorizontal: 12, borderWidth: 1 },
   badgeChurch: { backgroundColor: 'rgba(143, 214, 168, 0.10)', borderColor: 'rgba(143, 214, 168, 0.40)' },
   badgeSound: { backgroundColor: 'rgba(242, 182, 90, 0.10)', borderColor: 'rgba(242, 182, 90, 0.40)' },
   badgeGreek: { backgroundColor: 'rgba(183, 196, 255, 0.10)', borderColor: 'rgba(183, 196, 255, 0.40)' },
   badgeText: { fontSize: 12.5, fontWeight: '600', textAlign: 'center' },
 
-  subLabel: { fontSize: 11, fontWeight: '700', color: colors.gold, textTransform: 'uppercase', letterSpacing: 2.4, marginBottom: 10, textAlign: 'center', width: '100%' },
+  subLabel: { fontSize: 14, fontWeight: '600', color: colors.gold, marginBottom: 10, textAlign: 'center', width: '100%' },
   letters: { flexDirection: 'row', flexWrap: 'wrap', gap: 6, justifyContent: 'center', width: '100%' },
-  letter: { minWidth: 46, alignItems: 'center', paddingVertical: 7, paddingHorizontal: 4, borderRadius: 12, backgroundColor: colors.inputBg, borderWidth: 1, borderColor: colors.cardBorder },
+  letter: { minWidth: 46, alignItems: 'center', paddingVertical: 7, paddingHorizontal: 4, borderRadius: radius.control, backgroundColor: colors.inputBg, borderWidth: 1, borderColor: colors.cardBorder },
   letterGlyph: { fontFamily: fonts.coptic, fontSize: 23, color: colors.text },
   letterName: { fontSize: 10, color: colors.textDim, marginTop: 1 },
 
@@ -230,7 +230,7 @@ const s = StyleSheet.create({
   source: { fontSize: 11, color: colors.textDim, textAlign: 'center', marginTop: 8, width: '100%' },
 
   actions: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'center', gap: 14, marginTop: 20, width: '100%' },
-  shareButton: { flexDirection: 'row', alignItems: 'center', gap: 8, paddingVertical: 12, paddingHorizontal: 22, borderRadius: 999, backgroundColor: colors.gold },
+  shareButton: { flexDirection: 'row', alignItems: 'center', gap: 8, paddingVertical: 12, paddingHorizontal: 22, borderRadius: radius.control, backgroundColor: colors.gold },
   shareLabel: { fontSize: 15, fontWeight: '700', color: colors.onGold },
   orderLink: { paddingVertical: 8, paddingHorizontal: 4 },
   orderLabel: { fontSize: 13, fontWeight: '600', color: colors.textMid, textDecorationLine: 'underline' },

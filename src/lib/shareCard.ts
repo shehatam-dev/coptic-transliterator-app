@@ -1,9 +1,9 @@
 // The "My name in Coptic" card (1080×1920, for Stories), drawn on a canvas
 // and handed to the system share sheet. Web only: the app ships as a PWA.
 //
-// Its fonts are the app's own (+html.tsx declares and preloads them under the
-// same URLs, so they are usually cached already); the cross loads on demand
-// from public/. `prepareShareCard` makes sure of both early (the screen calls
+// Its fonts are the app's own files (+html.tsx lists them for the offline
+// cache under the same URLs, so a second visit has them already); the cross
+// loads on demand from public/. `prepareShareCard` makes sure of both early (the screen calls
 // it as soon as a name is typed or picked): Safari only lets navigator.share
 // run shortly after the tap, so by the time someone presses Share there must
 // be nothing left to download.

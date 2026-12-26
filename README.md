@@ -44,6 +44,6 @@ To cite the original tool:
 
 MIT — see the sibling repos — except:
 
-- `public/fonts/` — Cinzel, Cormorant Garamond and Noto Sans Coptic, subset to WOFF2, under the SIL Open Font License 1.1 (each licence beside its font).
+- `public/fonts/` — El Messiri, Cinzel, Cormorant Garamond and Noto Sans Coptic, subset to WOFF2, under the SIL Open Font License 1.1 (each licence beside its font).
 - `public/share/cross.svg` — the cross artwork of Nayrouz Studio, all rights reserved.
 - `texts/coptish/` — liturgical texts extracted from the [Coptish Datastore](https://github.com/markrofail/coptish-datastore), under the Mozilla Public License 2.0 (licence and source commit beside them). The rest of the app is unaffected (MPL-2.0 is file-level).

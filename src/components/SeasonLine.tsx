@@ -6,7 +6,7 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { Icon } from '@/components/Icon';
 import { CHURCH_YEAR, seasonOn, tableEnded } from '@/lib/churchYear';
-import { CARD_MAX, colors } from '@/lib/theme';
+import { CARD_MAX, colors, radius } from '@/lib/theme';
 import { useToday } from '@/lib/useToday';
 
 export function SeasonLine() {
@@ -32,6 +32,6 @@ export function SeasonLine() {
 
 const s = StyleSheet.create({
   wrap: { width: '100%', maxWidth: CARD_MAX, marginTop: -6, marginBottom: 14 },
-  row: { flexDirection: 'row', alignItems: 'center', gap: 8, alignSelf: 'flex-start', maxWidth: '100%', paddingVertical: 13, paddingHorizontal: 14, minHeight: 44, borderRadius: 999, borderWidth: 1, borderColor: colors.goldLine },
+  row: { flexDirection: 'row', alignItems: 'center', gap: 8, alignSelf: 'flex-start', maxWidth: '100%', paddingVertical: 13, paddingHorizontal: 14, minHeight: 44, borderRadius: radius.control, borderWidth: 1, borderColor: colors.goldBorder },
   text: { flexShrink: 1, fontSize: 13, fontWeight: '600', color: colors.textSoft },
 });
