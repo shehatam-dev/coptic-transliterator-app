@@ -53,7 +53,7 @@ S = 1024
 TMP.mkdir(exist_ok=True)
 render.png(brand.page(centred(cross(round(S * .64), 5.5)), S, S), TMP / "icon-1024.png", S, S)
 render.png(brand.page(centred(cross(round(S * .90), 9, detail=False)), S, S), TMP / "favicon-1024.png", S, S)
-# Android's splash image: the cross alone, over the splash's own navy (app.json)
+# Android's splash image: the cross alone, over the splash's own indigo (app.json)
 splash = brand.page(centred(cross(S, 5.5)), S, S).replace("<style>", "<style>html,body{background:transparent!important}", 1)
 render.png(splash, TMP / "splash-1024.png", S, S, transparent=True)
 
